@@ -252,27 +252,27 @@ a { color: inherit; }
 .dotsbar { display: inline-flex; gap: 6px; } .dotsbar i { width: 10px; height: 10px; border-radius: 50%; display: block; }
 
 /* ================= MOTION ================= */
-.slide.active.in-next { animation: inNext .85s cubic-bezier(.77,0,.18,1) both; }
-.slide.active.in-prev { animation: inPrev .85s cubic-bezier(.77,0,.18,1) both; }
-.slide.leaving.out-next { animation: outNext .85s cubic-bezier(.77,0,.18,1) both; }
-.slide.leaving.out-prev { animation: outPrev .85s cubic-bezier(.77,0,.18,1) both; }
+.slide.active.in-next { animation: inNext .42s cubic-bezier(.77,0,.18,1) both; }
+.slide.active.in-prev { animation: inPrev .42s cubic-bezier(.77,0,.18,1) both; }
+.slide.leaving.out-next { animation: outNext .42s cubic-bezier(.77,0,.18,1) both; }
+.slide.leaving.out-prev { animation: outPrev .42s cubic-bezier(.77,0,.18,1) both; }
 @keyframes inNext { from { clip-path: inset(0 0 0 100%); transform: translateX(6%); } to { clip-path: inset(0 0 0 0); transform: none; } }
 @keyframes inPrev { from { clip-path: inset(0 100% 0 0); transform: translateX(-6%); } to { clip-path: inset(0 0 0 0); transform: none; } }
 @keyframes outNext { to { transform: translateX(-12%) scale(.94); opacity: .2; filter: blur(2px); } }
 @keyframes outPrev { to { transform: translateX(12%) scale(.94); opacity: .2; filter: blur(2px); } }
 .wipe { position: fixed; inset: 0; z-index: 40; pointer-events: none; display: grid; grid-template-columns: repeat(4,1fr); }
 .wipe i { display: block; transform: scaleY(0); }
-.wipe.go i { animation: band 1.5s cubic-bezier(.77,0,.18,1) both; }
+.wipe.go i { animation: band .7s cubic-bezier(.77,0,.18,1) both; }
 .wipe.go i:nth-child(2) { animation-delay: .05s; } .wipe.go i:nth-child(3) { animation-delay: .1s; } .wipe.go i:nth-child(4) { animation-delay: .15s; }
 @keyframes band { 0% { transform: scaleY(0); transform-origin: bottom; } 30% { transform: scaleY(1); transform-origin: bottom; } 70% { transform: scaleY(1); transform-origin: top; } 100% { transform: scaleY(0); transform-origin: top; } }
 /* 전환 라벨: 큰 번호 + 발표 제목 */
 .wl { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; pointer-events: none; }
-.wipe.go .wl { animation: wlShow 1.5s linear both; }
+.wipe.go .wl { animation: wlShow .7s linear both; }
 @keyframes wlShow { 0%, 20% { opacity: 0; } 28%, 72% { opacity: 1; } 84%, 100% { opacity: 0; } }
 .wn { display: flex; font-size: clamp(130px, 19vw, 270px); font-weight: 900; color: #fff; letter-spacing: -0.045em; line-height: .86; filter: drop-shadow(0 22px 40px rgba(0,0,0,.22)); }
 .wn.long { font-size: clamp(84px, 13vw, 190px); letter-spacing: -0.03em; }
 .wn span { display: inline-block; }
-.wipe.go .wn span { animation: wnIn 1.5s cubic-bezier(.2,.9,.25,1) both; animation-delay: calc(var(--i) * 60ms); }
+.wipe.go .wn span { animation: wnIn .7s cubic-bezier(.2,.9,.25,1) both; animation-delay: calc(var(--i) * 60ms); }
 @keyframes wnIn {
   0%, 18% { opacity: 0; transform: translateY(90px) rotate(-10deg) scale(.55); filter: blur(10px); }
   38% { opacity: 1; transform: translateY(-8px) rotate(2deg) scale(1.04); filter: blur(0); }
@@ -280,7 +280,7 @@ a { color: inherit; }
   82%, 100% { opacity: 0; transform: translateY(-70px) scale(1.12); filter: blur(8px); }
 }
 .wt { position: relative; margin-top: 26px; font-size: clamp(18px, 2vw, 27px); font-weight: 900; color: #fff; letter-spacing: .55em; padding-left: .55em; white-space: nowrap; text-shadow: 0 6px 20px rgba(0,0,0,.2); }
-.wipe.go .wt { animation: wtIn 1.5s cubic-bezier(.2,.8,.2,1) both; }
+.wipe.go .wt { animation: wtIn .7s cubic-bezier(.2,.8,.2,1) both; }
 @keyframes wtIn {
   0%, 26% { opacity: 0; letter-spacing: 1.6em; transform: translateY(18px); filter: blur(6px); }
   46%, 66% { opacity: 1; letter-spacing: .55em; transform: none; filter: blur(0); }
@@ -288,17 +288,17 @@ a { color: inherit; }
 }
 .wt::before, .wt::after { content: ""; position: absolute; top: 50%; width: clamp(30px, 6vw, 90px); height: 2px; background: rgba(255,255,255,.75); transform: scaleX(0); }
 .wt::before { right: 100%; margin-right: 18px; transform-origin: right; } .wt::after { left: 100%; margin-left: 4px; transform-origin: left; }
-.wipe.go .wt::before, .wipe.go .wt::after { animation: wtLine 1.5s cubic-bezier(.2,.8,.2,1) both; }
+.wipe.go .wt::before, .wipe.go .wt::after { animation: wtLine .7s cubic-bezier(.2,.8,.2,1) both; }
 @keyframes wtLine { 0%, 34% { transform: scaleX(0); } 52%, 68% { transform: scaleX(1); } 82%, 100% { transform: scaleX(0); } }
 .wl .ring { position: absolute; width: clamp(260px, 34vw, 480px); aspect-ratio: 1; border-radius: 50%; border: 2px solid rgba(255,255,255,.35); transform: scale(.3); opacity: 0; }
-.wipe.go .wl .ring { animation: ringOut 1.5s cubic-bezier(.2,.8,.2,1) both; }
+.wipe.go .wl .ring { animation: ringOut .7s cubic-bezier(.2,.8,.2,1) both; }
 .wipe.go .wl .ring.r2 { animation-delay: .12s; }
 @keyframes ringOut { 0%, 24% { transform: scale(.3); opacity: 0; } 36% { opacity: .9; } 70% { transform: scale(1.5); opacity: 0; } 100% { opacity: 0; } }
 /* 전환 중에는 새 슬라이드가 띠가 걷힐 때 드러나도록 지연 */
-.slide.active.in-next, .slide.active.in-prev { animation-delay: .7s; }
-.slide.in-next, .slide.in-prev { --base: 1300ms; }
+.slide.active.in-next, .slide.active.in-prev { animation-delay: .2s; }
+.slide.in-next, .slide.in-prev { --base: 420ms; }
 .rv { opacity: 0; }
-.slide.active .rv { animation: rise .8s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--d, 0) * 75ms + var(--base, 380ms)); }
+.slide.active .rv { animation: rise .8s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--d, 0) * 40ms + var(--base, 250ms)); }
 @keyframes rise { from { opacity: 0; transform: translateY(34px) scale(.98); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
 .slide.active .st.rv { animation-name: titleIn; }
 @keyframes titleIn { from { opacity: 0; clip-path: inset(0 100% 0 0); transform: translateX(-20px); } to { opacity: 1; clip-path: inset(0 0 0 0); transform: none; } }
@@ -335,7 +335,7 @@ a { color: inherit; }
 .tools .mu-more { width: 26px; height: 32px; color: #9A9EAA; }
 .tools .mu-more svg { width: 15px; height: 15px; transition: transform .25s; }
 .mu.open .mu-more svg { transform: rotate(180deg); }
-.mu-pn { position: absolute; right: 0; top: calc(100% + 12px); width: 300px; background: rgba(21,22,30,.97); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,.12); border-radius: 18px; padding: 16px 16px 14px; color: #fff;
+.mu-pn { position: absolute; right: 0; top: calc(100% + 12px); width: 330px; max-height: calc(100vh - 80px); overflow-y: auto; background: rgba(21,22,30,.97); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,.12); border-radius: 18px; padding: 16px 16px 14px; color: #fff;
   box-shadow: 0 20px 50px rgba(0,0,0,.4); opacity: 0; transform: translateY(-6px); pointer-events: none; transition: opacity .2s, transform .2s; }
 .mu.open .mu-pn { opacity: 1; transform: none; pointer-events: auto; }
 .mu-pn .bars4 { display: flex; gap: 3px; } .mu-pn .bars4 i { width: 14px; height: 4px; border-radius: 3px; display: block; }
@@ -353,6 +353,18 @@ a { color: inherit; }
 .tools .mu-acts button:hover { background: rgba(255,255,255,.16); }
 .tools .mu-acts button svg { width: 15px; height: 15px; }
 .tools .mu-acts .mu-loop.on { background: rgba(31,154,138,.32); color: #CFF3EC; }
+.mu-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.tools .mu-nav button, .tools .mu-acts .mu-add { width: auto; height: 34px; border-radius: 10px; background: rgba(255,255,255,.08); color: #fff; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.tools .mu-nav button:hover, .tools .mu-acts .mu-add:hover { background: rgba(255,255,255,.16); }
+.mu-list { max-height: 210px; overflow-y: auto; margin-top: 10px; display: flex; flex-direction: column; gap: 3px; scrollbar-width: thin; }
+.mu-list:empty { display: none; }
+.mu-it { display: flex; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 9px; font-size: 13px; color: #D9DBE4; cursor: pointer; }
+.mu-it:hover { background: rgba(255,255,255,.07); }
+.mu-it.on { background: rgba(126,130,242,.25); color: #fff; font-weight: 700; }
+.mu-it .n { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mu-it .k { width: 18px; color: #9A9EAA; font-size: 12px; text-align: right; flex: none; }
+.tools .mu-it .x { width: 22px; height: 22px; border-radius: 6px; background: transparent; color: #9A9EAA; font-size: 14px; flex: none; }
+.tools .mu-it .x:hover { background: rgba(255,255,255,.12); color: #fff; }
 .mu-msg { font-size: 12px; color: #FF9A8A; margin-top: 10px; }
 .mu-msg:empty { display: none; }
 @media (max-width: 560px) { .brand { overflow: hidden; } .brand > .bar { flex: none; } .tools .cnt { display: none; } .tools .mu-btn .lbl { display: none; } .mu { padding-left: 6px; margin-left: 2px; } .mu-pn { position: fixed; left: 12px; right: 12px; top: 60px; width: auto; } }
@@ -625,7 +637,76 @@ body.screen .lvt .t { font-size: clamp(30px, 5.6vh, 70px); }
 .pl .arr:disabled { opacity: .6; }
 
 /* ================= 리모컨(휴대폰) ================= */
-.rmt { position: fixed; inset: 0; z-index: 90; overflow-y: auto; background: var(--paper); color: var(--ink); padding: 0 0 40px; }
+.rmt { position: fixed; inset: 0; height: 100vh; height: 100dvh; z-index: 90; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; background: var(--paper); color: var(--ink); padding: 0 0 calc(90px + env(safe-area-inset-bottom)); }
+.rmt .padw { display: grid; grid-template-columns: 1fr 64px; gap: 8px; }
+.rmt .pad { position: relative; height: 230px; border-radius: 16px; background: linear-gradient(160deg, #23253A, #15161E); color: #8E92A8; touch-action: none; user-select: none; -webkit-user-select: none; display: grid; place-items: center; text-align: center; font-size: 13px; font-weight: 700; line-height: 1.5; overflow: hidden; }
+.rmt .pad.act { background: linear-gradient(160deg, #2C2F4A, #1B1C28); }
+.rmt .pad .tp { position: absolute; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; background: rgba(255,255,255,.18); pointer-events: none; opacity: 0; transition: opacity .2s; }
+.rmt .strip { height: 230px; border-radius: 16px; background: repeating-linear-gradient(180deg, #EEF0F5 0 14px, #E2E5EE 14px 16px); border: 1px solid var(--line); touch-action: none; user-select: none; -webkit-user-select: none; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 12px; font-weight: 900; color: var(--sub); text-align: center; line-height: 1.3; }
+.rmt .strip.act { background: repeating-linear-gradient(180deg, #DDE6FA 0 14px, #CBD6F2 14px 16px); }
+.rmt .g4 { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 6px; }
+.rmt .g4 .sbtn { padding: 0 4px; font-size: 14px; }
+.rmt .rmhint { margin: 8px 0 0; font-size: 12.5px; color: var(--mute); text-align: center; line-height: 1.5; }
+/* 표지: 학생용 바로가기 */
+.cv-quick { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 34px; }
+.cv-quick button { position: relative; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); border-top: 6px solid var(--c); border-radius: 20px; padding: 18px 20px 20px; color: #fff; text-align: left; transition: background .2s, transform .2s; }
+.cv-quick button:hover { background: rgba(255,255,255,.13); transform: translateY(-2px); }
+.cv-quick b { display: block; font-size: clamp(22px, 2vw, 30px); font-weight: 900; letter-spacing: -0.02em; }
+.cv-quick small { display: block; font-size: 15px; color: #B9BCC9; margin-top: 4px; line-height: 1.5; }
+.cv-quick .ic { font-size: 30px; line-height: 1; margin-bottom: 10px; display: block; }
+@media (max-width: 900px) { .cv-quick { grid-template-columns: 1fr 1fr; } }
+/* 경기 방법 */
+.how { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 470px), 1fr)); gap: 14px; margin-top: 22px; }
+.hcard { background: #fff; border: 1px solid var(--line); border-left: 8px solid var(--c); border-radius: 18px; padding: 18px 22px; }
+.hcard h4 { font-size: 24px; font-weight: 900; letter-spacing: -0.02em; display: flex; gap: 10px; align-items: baseline; }
+.hcard h4 span { font-size: 16px; color: var(--c); font-weight: 900; }
+.hcard .hm { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 10px; }
+.hcard .hm span { font-size: 14.5px; font-weight: 700; background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 2px 10px; color: var(--sub); }
+.hcard ol { padding-left: 22px; font-size: 18px; line-height: 1.65; color: #3C404C; }
+.hcard .foul { margin-top: 8px; font-size: 16px; color: #A2412E; background: #FCEDE9; border-radius: 12px; padding: 8px 12px; line-height: 1.55; }
+.how-h { font-size: 26px; font-weight: 900; margin-top: 30px; display: flex; align-items: center; gap: 10px; }
+.how-h .dot { width: 12px; height: 12px; border-radius: 50%; }
+/* 준비물 */
+.gtb td.c1 { font-weight: 900; white-space: nowrap; }
+.gcls { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+.gcls div { background: #fff; border: 1px solid var(--line); border-top: 6px solid var(--c); border-radius: 16px; padding: 12px 14px; font-size: 16px; line-height: 1.55; color: #3C404C; }
+.gcls b { display: block; font-size: 20px; font-weight: 900; color: var(--c); margin-bottom: 4px; }
+@media (max-width: 1100px) { .gcls { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.tq .qcard .qb img, .tq .qcard .qb canvas { width: 150px !important; height: 150px !important; }
+.tq .qrs { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 1100px) { .tq .qrs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* 관리자 잠금 */
+.adm { height: 32px !important; width: auto !important; padding: 0 10px; font-size: 12.5px; font-weight: 700; gap: 4px; display: inline-flex !important; white-space: nowrap; }
+.adm.on { background: rgba(63,193,174,.22) !important; color: #7FE3D3 !important; }
+.pwin { font-size: 34px; text-align: center; letter-spacing: .4em; margin-top: 14px; }
+.pwerr { color: var(--coral); font-weight: 700; min-height: 1.6em; margin-top: 6px; }
+/* 태블릿: 명단 작성 */
+.pl .robtn { position: relative; background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.25); }
+.rop { position: fixed; inset: 0; z-index: 95; background: var(--paper); color: var(--ink); display: flex; flex-direction: column; }
+.rop .rh { background: var(--ink); color: #fff; padding: 12px 16px; display: flex; align-items: center; gap: 10px; }
+.rop .rh b { font-size: 20px; font-weight: 900; flex: 1; }
+.rop .rh span { font-size: 13px; color: #B9BCC9; }
+.rop .rb { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; padding: 10px 10px 80px; }
+.rop table { border-collapse: separate; border-spacing: 0; background: #fff; border: 1px solid var(--line); border-radius: 14px; font-size: 15px; }
+.rop th { position: sticky; top: 0; background: var(--ink); color: #fff; font-size: 13px; padding: 6px 6px; white-space: nowrap; z-index: 1; }
+.rop th small { display: block; font-weight: 500; opacity: .75; }
+.rop td { border-top: 1px solid var(--line); padding: 4px 6px; text-align: center; }
+.rop td.no { font-weight: 900; color: var(--c); }
+.rop td .inp { min-height: 40px; width: 120px; font-size: 16px; padding: 0 8px; }
+.rop input[type=checkbox] { width: 24px; height: 24px; }
+.rop tfoot td { font-size: 13px; font-weight: 700; background: var(--paper); }
+.rop tr > :nth-child(1) { position: sticky; left: 0; width: 42px; min-width: 42px; background: #fff; z-index: 1; }
+.rop tr > :nth-child(2) { position: sticky; left: 42px; background: #fff; z-index: 1; box-shadow: 2px 0 0 var(--line); }
+.rop thead tr > :nth-child(1), .rop thead tr > :nth-child(2) { background: var(--ink); z-index: 2; }
+.rop tfoot tr > :nth-child(1) { position: static; }
+.rop .msg2 { margin: 6px 4px 10px; font-size: 14px; color: var(--sub); }
+/* 본 화면: 리모컨 커서 */
+.rptr { position: fixed; left: 0; top: 0; z-index: 9999; width: 34px; height: 34px; pointer-events: none; opacity: 0; transition: opacity .35s; will-change: transform; }
+.rptr.on { opacity: 1; }
+.rptr svg { width: 34px; height: 34px; filter: drop-shadow(0 2px 4px rgba(0,0,0,.45)); }
+.rptr i { position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; border-radius: 50%; border: 4px solid var(--coral); opacity: 0; }
+.rptr.clk i { animation: rptrClk .45s ease-out; }
+@keyframes rptrClk { from { opacity: 1; transform: scale(.3); } to { opacity: 0; transform: scale(1.4); } }
 .rmt .hd { position: sticky; top: 0; z-index: 2; background: var(--ink); color: #fff; padding: 14px 18px; display: flex; align-items: center; gap: 10px; }
 .rmt .hd b { font-size: 18px; font-weight: 900; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .rmt .hd span { font-size: 13px; color: #B9BCC9; }
@@ -650,6 +731,80 @@ body.screen .lvt .t { font-size: clamp(30px, 5.6vh, 70px); }
 .rmt .msg { margin: 14px; padding: 14px 16px; border-radius: 16px; background: #FBF0D6; color: #8A5E00; font-weight: 700; }
 .rmt .pinbox { margin: 30px 18px; text-align: center; }
 .rmt .pinbox .inp { font-size: 34px; text-align: center; letter-spacing: .3em; margin: 14px 0; }
+
+/* ---------- 경기 방법 편집 ---------- */
+.ed-box { margin-top: 14px; }
+.ed-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px 16px; }
+.ed-grid label, .ed-wide { display: flex; flex-direction: column; gap: 6px; }
+.ed-wide { margin-top: 14px; }
+.ed-box textarea.inp { min-height: 150px; resize: vertical; line-height: 1.6; }
+.ed-box textarea.sm { min-height: 70px; }
+@media (max-width: 900px) { .ed-grid { grid-template-columns: 1fr; } }
+
+/* ---------- 시상식 ---------- */
+#award .g1 { width: 700px; height: 700px; right: -220px; top: -240px; background: radial-gradient(circle, rgba(227,169,43,.35), transparent 70%); }
+#award .g2 { width: 560px; height: 560px; left: -220px; bottom: -260px; background: radial-gradient(circle, rgba(75,79,209,.35), transparent 70%); }
+#award .btn.lt { background: rgba(255,255,255,.1); color: #fff; border-color: rgba(255,255,255,.2); }
+.aw-acts { margin-top: 18px; } #award .muted { color: #A9ADBD; }
+.aw-top { display: grid; grid-template-columns: 1fr 1.18fr 1fr; gap: 18px; margin-top: 26px; align-items: end; }
+.aw-rest { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 12px; margin-top: 18px; }
+.awc { position: relative; border-radius: 22px; padding: 20px 18px; min-height: 150px; text-align: center; color: #fff; cursor: pointer; overflow: hidden;
+  background: rgba(255,255,255,.06); border: 2px dashed rgba(255,255,255,.28); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; transition: transform .2s; }
+.awc:hover { transform: translateY(-2px); }
+.awc .rk { font-size: 22px; font-weight: 900; letter-spacing: .02em; color: #D9DBE4; }
+.awc .who { font-size: 44px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.1; }
+.awc .pt { font-size: 20px; font-weight: 700; color: #C9CCD8; }
+.awc .q { font-size: 54px; font-weight: 900; color: rgba(255,255,255,.35); line-height: 1; }
+.awc.t1 { min-height: 300px; } .awc.t2 { min-height: 250px; } .awc.t3 { min-height: 220px; }
+.awc.t1 .rk { font-size: 34px; color: #F3C35B; } .awc.t2 .rk { font-size: 28px; color: #E3E5EC; } .awc.t3 .rk { font-size: 28px; color: #E2B07F; }
+.awc.t1 .who { font-size: 76px; } .awc.t2 .who, .awc.t3 .who { font-size: 60px; } .awc.t1 .q { font-size: 96px; } .awc.t2 .q, .awc.t3 .q { font-size: 76px; }
+.awc.t1 .pt { font-size: 28px; } .awc.t2 .pt, .awc.t3 .pt { font-size: 24px; }
+.aw-rest .awc { min-height: 130px; padding: 14px 10px; } .aw-rest .awc .who { font-size: 34px; } .aw-rest .awc .rk { font-size: 19px; }
+.awc.roll { border-style: solid; border-color: var(--gold); animation: awShake .12s linear infinite; }
+.awc.roll .q { color: var(--gold); }
+.awc.open { border: 0; background: linear-gradient(160deg, var(--c), color-mix(in srgb, var(--c) 55%, #15161E)); box-shadow: 0 16px 40px rgba(0,0,0,.35); cursor: default; animation: awPop .7s cubic-bezier(.2,1.5,.3,1) both; }
+.awc.open .pt { color: rgba(255,255,255,.9); } .awc.open .rk { color: #fff; }
+.awc.t1.open { box-shadow: 0 0 0 4px #F3C35B, 0 20px 60px rgba(243,195,91,.45); }
+.awc .medal { font-size: 40px; line-height: 1; } .awc.t1 .medal { font-size: 60px; }
+@keyframes awShake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-3px) rotate(-.6deg); } 75% { transform: translateX(3px) rotate(.6deg); } }
+@keyframes awPop { 0% { transform: scale(.6); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+@media (max-width: 1100px) { .aw-rest { grid-template-columns: repeat(4, minmax(0,1fr)); } }
+@media (max-width: 760px) { .aw-top { grid-template-columns: 1fr; } .aw-rest { grid-template-columns: repeat(2, minmax(0,1fr)); } .awc.t1 .who { font-size: 56px; } }
+
+/* ---------- 인쇄 (슬라이드마다 한 장) ---------- */
+@page { size: 360mm 202.5mm; margin: 0; }
+@media print {
+  html, body { height: auto !important; overflow: visible !important; background: #fff !important; }
+  *, *::before, *::after { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; animation: none !important; transition: none !important; }
+  .topbar, .progress, .hint, .wipe, .ov, .toast, .mu-pn { display: none !important; }
+  .slide { position: relative !important; inset: auto !important; visibility: visible !important; pointer-events: auto; z-index: auto;
+    display: flex !important; overflow: visible !important; min-height: 202mm; height: auto !important; padding: 12mm 14mm 11mm !important;
+    break-before: page; page-break-before: always; break-inside: auto; transform: none !important; opacity: 1 !important; }
+  .slide:first-of-type { break-before: auto; page-break-before: auto; }
+  .slide > .wrap { margin-top: 0; margin-bottom: auto; }
+  .rv, .lt, .slide .rv, .slide .lt { opacity: 1 !important; transform: none !important; }
+  .slide::after { content: attr(data-title); position: absolute; right: 14mm; bottom: 4.5mm; font-size: 11px; font-weight: 700; color: #9a9db0; letter-spacing: .04em; }
+  tr, .brow, .rule { break-inside: avoid; page-break-inside: avoid; }
+  /* 크롬은 인쇄 때 화면 폭 기준 반응형 규칙을 좁게 적용하므로, 큰 화면 배치로 고정 */
+  .row { grid-template-columns: 250px 1fr; gap: 20px; }
+  .sched.app .row { grid-template-columns: 120px 1fr auto; } .row .rs { justify-self: auto; }
+  .agenda, .ideas, .three, .rules { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .purpose { grid-template-columns: 150px 1fr; }
+  .cmp, .team2 { grid-template-columns: 1fr 1fr; }
+  .phases { grid-template-columns: repeat(4, 1fr); } .phases.p5 { grid-template-columns: repeat(5, 1fr); }
+  .two { grid-template-columns: minmax(0,1fr) minmax(0,1fr); } .two.w { grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); }
+  .tb td:first-child { white-space: nowrap; }
+  .brow { grid-template-columns: 64px 110px minmax(0,1fr) 110px; } .brow .tr { display: block; }
+  .rkpick, .laps, .prep, .lvgrid, .gcls, .tq .qrs { grid-template-columns: repeat(5, minmax(0,1fr)); }
+  .cheer { grid-template-columns: repeat(10, minmax(0,1fr)); }
+  .cv-quick { grid-template-columns: repeat(4, minmax(0,1fr)); }
+  .sched { grid-template-columns: 1fr 1fr; }
+  .aw-top { grid-template-columns: 1fr 1.18fr 1fr; } .aw-rest { grid-template-columns: repeat(7, minmax(0,1fr)); } #award .glow { display: none; } #award > .wrap { zoom: .8; }
+  #cover .glow { display: none; }
+  #cover > .wrap { zoom: .75; }
+  .cv-year .lt, .qbig .lt { background: none !important; color: transparent; }
+  body.pr-noadm .slide.adm-sl { display: none !important; }
+}
 </style>
 </head>
 <body>
@@ -659,7 +814,8 @@ body.screen .lvt .t { font-size: clamp(30px, 5.6vh, 70px); }
   <div class="brand"><span class="bar"><i style="background:var(--gold)"></i><i style="background:var(--coral)"></i><i style="background:var(--teal)"></i><i style="background:var(--indigo)"></i></span>반 대항 체육대회 운영판</div>
   <div class="menu" id="menu"></div>
   <div class="tools">
-    <span class="net" id="net"></span><span class="saved" id="saved"></span>
+    <span class="net" id="net"></span><span class="saved" id="saved"></span><button class="adm" id="admBtn">🔒 관리자</button>
+    <button id="prt" title="모든 화면 인쇄"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg></button>
     <span class="cnt" id="cnt">1 / 1</span>
     <button id="prevS" title="이전 (←)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
     <button id="nextS" title="다음 (→)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
@@ -669,8 +825,8 @@ body.screen .lvt .t { font-size: clamp(30px, 5.6vh, 70px); }
       <button class="mu-more" id="muMore" title="음량 · 처음부터 듣기" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
       <div class="mu-pn" id="muPn">
         <div class="bars4"><i style="background:var(--gold)"></i><i style="background:var(--coral)"></i><i style="background:var(--teal)"></i><i style="background:var(--indigo)"></i></div>
-        <h4>대회 배경음악</h4>
-        <div class="sm">반복 재생 · M 키로 켜고 끄기</div>
+        <h4 id="muName">대회 배경음악</h4>
+        <div class="sm" id="muSub">M 키로 켜고 끄기</div>
         <div class="mu-tm"><span id="muCur">0:00</span><span id="muDur">5:00</span></div>
         <div class="mu-pg" id="muPg" title="눌러서 위치 이동"><i id="muBar"></i></div>
         <div class="mu-row">
@@ -682,6 +838,11 @@ body.screen .lvt .t { font-size: clamp(30px, 5.6vh, 70px); }
           <button id="muRe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>처음부터 듣기</button>
           <button class="mu-loop on" id="muLoop" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg>반복 재생</button>
         </div>
+        <div class="mu-nav"><button id="muPrev" title="이전 곡">⏮ 이전 곡</button><button id="muNext" title="다음 곡">다음 곡 ⏭</button></div>
+        <div class="mu-list" id="muList"></div>
+        <div class="mu-acts" style="margin-top:8px"><label class="mu-add" for="muFile">＋ 음악 파일 추가</label><button id="muClr">목록 비우기</button></div>
+        <input type="file" id="muFile" accept="audio/*,.mp3,.m4a,.wav,.ogg" multiple hidden>
+        <div class="sm" style="margin-top:8px;line-height:1.5">가지고 계신 노래 파일(mp3 등)을 여러 곡 한꺼번에 넣을 수 있어요. 넣은 곡은 이 컴퓨터 브라우저에 저장되어 다음에 열어도 남아 있어요.</div>
         <div class="mu-msg" id="muMsg"></div>
       </div>
     </div>
@@ -693,11 +854,17 @@ body.screen .lvt .t { font-size: clamp(30px, 5.6vh, 70px); }
   <div class="wrap">
     <div class="cv-eyebrow"><span class="bar"><i style="background:var(--gold)"></i><i style="background:var(--coral)"></i><i style="background:var(--teal)"></i><i style="background:var(--indigo)"></i></span>SPORTS DAY · 10 CLASSES</div>
     <div class="cv-year" data-split>2026</div>
-    <h1 class="cv-title"><span id="cvTitle">반 대항 체육대회</span><span>1반~10반 · 1부 반별 종목 11개 · 2부 팀별 종목 2개</span></h1>
+    <h1 class="cv-title"><span id="cvTitle">반 대항 체육대회</span><span id="cvCount">1반~10반 · 1부 반별 종목 10개 · 2부 팀별 종목 2개</span></h1>
     <div class="cv-sub">
       <span><b>실시간</b> 순위표 · 스크린 모드</span>
       <span><b>기록 입력</b> · 타이머</span>
       <span><b>함성 경마</b> 미니 게임</span>
+    </div>
+    <div class="cv-quick">
+      <button data-goto="howto" style="--c:var(--gold)"><span class="ic">📖</span><b>경기 방법</b><small>종목별 진행 순서와 반칙</small></button>
+      <button data-goto="roster" style="--c:var(--coral)"><span class="ic">📝</span><b>명단 작성</b><small>우리 반 출전 종목·도우미 적기</small></button>
+      <button data-goto="gear" style="--c:var(--teal)"><span class="ic">🎒</span><b>준비물</b><small>종목별 준비물과 준비 반</small></button>
+      <button data-goto="tabqr" style="--c:var(--indigo)"><span class="ic">📱</span><b>태블릿 QR</b><small>반 태블릿으로 찍어 접속</small></button>
     </div>
     <div class="cv-foot">
       <div class="cv-school"><small>NOW LEADING</small><span id="cvLead">아직 기록 없음</span><span class="ct" id="cvSub">기록이 들어오면 1위 반이 여기에 표시됩니다.</span></div>
@@ -716,6 +883,61 @@ body.screen .lvt .t { font-size: clamp(30px, 5.6vh, 70px); }
     <div class="sched app" id="flow"></div>
     <div class="h4 mt" style="margin-top:34px"><span class="dot" style="background:var(--coral)"></span>대회 유의사항</div>
     <div class="rules" id="rules"></div>
+  </div>
+</section>
+
+<!-- 학생용: 경기 방법 -->
+<section class="slide" id="howto" data-title="경기 방법">
+  <div class="wrap">
+    <div class="kicker"><span class="no">GUIDE</span>HOW TO PLAY</div>
+    <h2 class="st">종목별 <em>경기 방법</em></h2>
+    <p class="lead">내가 나가는 종목의 방법과 반칙을 미리 읽어 두세요. 세부 방법은 대회 날 선생님 안내에 따라 바뀔 수 있습니다.</p>
+    <div id="howBox"></div>
+  </div>
+</section>
+
+<!-- 3. 명단 & 도우미 -->
+<section class="slide" id="roster" data-title="명단 작성">
+  <div class="wrap">
+    <div class="kicker"><span class="no">05</span>ROSTER &amp; HELPERS</div>
+    <h2 class="st">반별 <em>명단 작성</em></h2>
+    <p class="lead"><b>학급 태블릿</b>에서 자기 반 QR을 찍고 <b>우리 반 명단 작성</b>을 눌러도 이 표에 바로 들어옵니다(이 화면이 켜져 있을 때). 이름을 적고 학생이 나갈 종목과 도우미를 체크하세요. 아래 줄에 종목별 출전 인원이 바로 집계됩니다. <b style="color:var(--coral)">빨간 이름칸</b>은 아무 종목에도 체크되지 않은 학생입니다.</p>
+    <div class="chips" id="clsChips"></div>
+    <div class="bar-acts">
+      <button class="btn lt sm" id="pasteTgl">이름 한꺼번에 붙여넣기</button>
+      <button class="btn lt sm" id="allCheck">‘반 전체’ 종목 모두 체크</button>
+      <span class="muted" id="roSum"></span>
+    </div>
+    <div class="box mt" id="pasteBox" hidden>
+      <label class="flb" for="pasteTx">한 줄에 한 명씩 붙여넣거나, 엑셀에서 ‘번호, 이름’ 두 칸을 복사해 붙여넣으세요.</label>
+      <textarea class="inp" id="pasteTx" rows="6" placeholder="1, 김하늘&#10;2, 이바다&#10;3, 박산"></textarea>
+      <div class="bar-acts"><button class="btn teal sm" id="pasteGo">이 반 명단에 넣기</button><span class="muted">이미 적힌 이름은 같은 번호 자리에서 바뀝니다.</span></div>
+    </div>
+    <div class="rost-wrap mt"><table class="rost" id="rostTb"></table></div>
+    <div class="h4 mt" style="margin-top:30px"><span class="dot" style="background:var(--teal)"></span>전체 반 출전 현황 <span class="muted" style="font-weight:500">초록 맞음 · 노랑 부족 · 빨강 초과</span></div>
+    <div class="scroll"><table class="pts ovgrid" id="ovTb"></table></div>
+  </div>
+</section>
+
+<!-- 학생용: 준비물 -->
+<section class="slide" id="gear" data-title="준비물">
+  <div class="wrap">
+    <div class="kicker"><span class="no">GEAR</span>WHAT TO BRING</div>
+    <h2 class="st">종목별 <em>준비물</em></h2>
+    <p class="lead">준비 반은 대회 전까지 준비물을 챙겨 체육관에 가져다 둡니다. 수량이 정해지지 않은 것은 선생님과 정하세요.</p>
+    <div class="scroll"><table class="tb gtb" id="gearTb"></table></div>
+    <div class="how-h"><span class="dot" style="background:var(--teal)"></span>우리 반이 준비할 것</div>
+    <div class="gcls" id="gearCls"></div>
+  </div>
+</section>
+
+<!-- 학생용: 태블릿 QR -->
+<section class="slide tq" id="tabqr" data-title="태블릿 QR">
+  <div class="wrap">
+    <div class="kicker"><span class="no">QR</span>CLASS TABLETS</div>
+    <h2 class="st">반별 <em>태블릿 QR</em></h2>
+    <p class="lead">반 태블릿 카메라로 <b>자기 반 QR</b>을 찍으세요. 이 화면 하나로 <b>도착! 기록</b>, <b>함성 경마</b>, <b>우리 반 명단 작성</b>을 모두 합니다.</p>
+    <div id="tqBox"></div>
   </div>
 </section>
 
@@ -792,29 +1014,6 @@ body.screen .lvt .t { font-size: clamp(30px, 5.6vh, 70px); }
   </div>
 </section>
 
-<!-- 3. 명단 & 도우미 -->
-<section class="slide" id="roster" data-title="참가 명단·도우미">
-  <div class="wrap">
-    <div class="kicker"><span class="no">05</span>ROSTER &amp; HELPERS</div>
-    <h2 class="st">반별 <em>참가 명단</em></h2>
-    <p class="lead">이름을 적고 학생이 나갈 종목과 도우미를 체크하세요. 아래 줄에 종목별 출전 인원이 바로 집계됩니다. <b style="color:var(--coral)">빨간 이름칸</b>은 아무 종목에도 체크되지 않은 학생입니다.</p>
-    <div class="chips" id="clsChips"></div>
-    <div class="bar-acts">
-      <button class="btn lt sm" id="pasteTgl">이름 한꺼번에 붙여넣기</button>
-      <button class="btn lt sm" id="allCheck">‘반 전체’ 종목 모두 체크</button>
-      <span class="muted" id="roSum"></span>
-    </div>
-    <div class="box mt" id="pasteBox" hidden>
-      <label class="flb" for="pasteTx">한 줄에 한 명씩 붙여넣거나, 엑셀에서 ‘번호, 이름’ 두 칸을 복사해 붙여넣으세요.</label>
-      <textarea class="inp" id="pasteTx" rows="6" placeholder="1, 김하늘&#10;2, 이바다&#10;3, 박산"></textarea>
-      <div class="bar-acts"><button class="btn teal sm" id="pasteGo">이 반 명단에 넣기</button><span class="muted">이미 적힌 이름은 같은 번호 자리에서 바뀝니다.</span></div>
-    </div>
-    <div class="rost-wrap mt"><table class="rost" id="rostTb"></table></div>
-    <div class="h4 mt" style="margin-top:30px"><span class="dot" style="background:var(--teal)"></span>전체 반 출전 현황 <span class="muted" style="font-weight:500">초록 맞음 · 노랑 부족 · 빨강 초과</span></div>
-    <div class="scroll"><table class="pts ovgrid" id="ovTb"></table></div>
-  </div>
-</section>
-
 <!-- 4. 준비·심판·미정 사항 -->
 <section class="slide" id="prep" data-title="준비·체크리스트">
   <div class="wrap">
@@ -856,6 +1055,19 @@ body.screen .lvt .t { font-size: clamp(30px, 5.6vh, 70px); }
   </div>
 </section>
 
+<!-- 시상식 -->
+<section class="slide dark" id="award" data-title="시상식">
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <div class="wrap">
+    <div class="kicker"><span class="no">AWARDS</span>CEREMONY</div>
+    <h2 class="st">반 대항 체육대회 <em style="color:var(--gold)">시상식</em></h2>
+    <p class="lead">카드를 누르면 북소리가 울린 뒤 그 순위의 반과 점수가 공개됩니다. 10위부터 1위 순서로 눌러 주세요.</p>
+    <div class="bar-acts aw-acts"><button class="btn lt" id="awHide">모두 다시 가리기</button><button class="btn lt" id="awSnd">북소리: 켬</button><span class="muted" id="awInfo"></span></div>
+    <div class="aw-top" id="awTop"></div>
+    <div class="aw-rest" id="awRest"></div>
+  </div>
+</section>
+
 <!-- 6. 설정 · 백업 -->
 <section class="slide" id="setup" data-title="설정·백업">
   <div class="wrap">
@@ -890,6 +1102,9 @@ body.screen .lvt .t { font-size: clamp(30px, 5.6vh, 70px); }
     </div>
     <div class="h4 mt" style="margin-top:30px"><span class="dot"></span>종목 설정 <span class="muted" style="font-weight:500">채점 방식 · 배점 배수 · 참가 인원 · 준비반 · 팀 구성</span></div>
     <div class="scroll"><table class="tb" id="evSet"></table></div>
+    <div class="h4 mt" style="margin-top:30px"><span class="dot" style="background:var(--coral)"></span>경기 방법 · 안내 문구 고치기 <span class="muted" style="font-weight:500">고친 내용은 경기 방법·준비물·진행 순서 화면에 바로 반영됩니다</span></div>
+    <div class="chips" id="edChips"></div>
+    <div class="box ed-box" id="edBox"></div>
   </div>
 </section>
 
@@ -936,13 +1151,13 @@ function makeClient(hostId, hello, onData, onStatus) {
       return;
     }
     if (!peer.open) return;
-    conn = peer.connect(hostId, { reliable: true });
-    conn.on("open", () => { conn.send(hello); onStatus("본 화면에 연결됨", true); });
-    conn.on("data", onData);
-    conn.on("close", () => { onStatus("연결이 끊겼어요. 다시 연결하는 중…", false); clearTimeout(retry); retry = setTimeout(go, 2000); });
+    const c = peer.connect(hostId, { reliable: true }); conn = c;
+    c.on("open", () => { if (conn !== c) return; c.send(hello); onStatus("본 화면에 연결됨", true); });
+    c.on("data", d => { if (conn === c) onData(d); });
+    c.on("close", () => { if (conn !== c) return; onStatus("연결이 끊겼어요. 다시 연결하는 중…", false); clearTimeout(retry); retry = setTimeout(go, 2000); });
   };
   go();
-  return { send: d => { try { if (conn && conn.open) conn.send(d); } catch (e) {} } };
+  return { send: d => { try { if (conn && conn.open) conn.send(d); } catch (e) {} }, reconnect: () => { const o = conn; conn = null; try { if (o) o.close(); } catch (e) {} go(); } };
 }
 const fmtClock = s => { s = Math.max(0, s); const m = Math.floor(s / 60), r = s - m * 60; return `${m}:${r.toFixed(1).padStart(4, "0")}`; };
 
@@ -957,7 +1172,7 @@ if (TABLET) {
   <div class="cls" id="pCls">${c}반</div><div class="msg" id="pMsg">본 화면에 연결하는 중…</div>
   <div class="clk" id="pClk" hidden>0:00.0</div>
   <button class="arr" id="pArr" hidden>도착!</button>
-  <div class="vb" id="pVb" hidden><i id="pBar"></i></div><button class="btn big" id="pMic" hidden>마이크 켜고 응원 참가</button>
+  <div class="vb" id="pVb" hidden><i id="pBar"></i></div><button class="btn big" id="pMic" hidden>마이크 켜고 응원 참가</button><button class="btn robtn" id="pRo" hidden>📝 우리 반 명단 작성</button>
   <div class="sub" id="pSub">화면이 꺼지지 않게 충전기에 연결해 두세요.</div>`;
   document.body.appendChild(pl);
   let st = { act: "idle" }, base = 0, sent = false, mic = false, raf = 0;
@@ -968,7 +1183,8 @@ if (TABLET) {
     const timed = st.act === "timed", derby = st.act === "derby";
     $("pCls").style.fontSize = timed && st.ph === "run" && st.arr == null ? "min(18vw,90px)" : "";
     show("pClk", timed && st.ph !== "ready"); show("pArr", timed && st.ph === "run" && st.arr == null);
-    show("pMic", derby && !mic); show("pVb", derby && mic);
+    const busy = timed && (st.ph === "run" || st.ph === "count");
+    show("pMic", !mic && !busy); show("pVb", derby && mic); show("pRo", !busy && !(derby && (st.ph === "race" || st.ph === "countdown")));
     if (timed) {
       $("pArr").disabled = sent;
       if (st.ph === "ready") $("pMsg").textContent = `${st.ev} · 준비!`;
@@ -979,9 +1195,34 @@ if (TABLET) {
       } else if (st.ph === "done") { $("pMsg").textContent = st.arr != null ? `기록 ${st.arr.toFixed(1)}초 · ${st.rank}등` : "기록 없음"; $("pClk").textContent = st.arr != null ? st.arr.toFixed(1) + "초" : "-"; }
     } else if (derby) {
       $("pMsg").textContent = { lobby: mic ? "준비! 출발을 기다리세요" : "함성 경마 · 마이크를 켜 주세요", countdown: "곧 출발합니다…", race: "지금 크게 외쳐요!", done: st.rank ? st.rank + "등!" : "경주 끝" }[st.ph] || "함성 경마";
-    } else $("pMsg").textContent = "대기 중 · 선생님 신호를 기다려요";
+    } else $("pMsg").textContent = mic ? "마이크 켜짐 · 선생님 신호를 기다려요" : "대기 중 · 선생님 신호를 기다려요";
   }
+  /* --- 우리 반 명단 작성 (본 화면으로 바로 전송) --- */
+  let rop = null, roD = null;
+  const roStat = () => { if (!rop || !roD) return; const ft = rop.querySelector("tfoot tr"); if (!ft) return;
+    ft.innerHTML = `<td colspan="2">출전 인원</td>${roD.evs.map(e => { const n = roD.list.filter(x => x.e[e.id]).length; return `<td>${n}/${e.need || roD.list.filter(x => x.n.trim()).length}</td>`; }).join("")}<td>${roD.list.filter(x => x.h).length}</td>`;
+    rop.querySelector(".rh span").textContent = `${roD.list.filter(x => x.n.trim()).length}명 · 자동 저장`; };
+  function roPaint() {
+    if (!rop) return;
+    if (!roD) { rop.querySelector(".rb").innerHTML = `<p class="msg2">본 화면에서 명단을 불러오는 중… (본 화면이 켜져 있어야 합니다)</p>`; return; }
+    rop.querySelector(".rb").innerHTML = `<p class="msg2">이름을 적고 나갈 종목과 도우미에 체크하세요. 적는 즉시 본 화면에 저장됩니다.</p>
+      <table><thead><tr><th>번호</th><th>이름</th>${roD.evs.map(e => `<th>${esc(e.s)}<small>${e.need ? e.need + "명" : "전원"}</small></th>`).join("")}<th>도우미</th></tr></thead>
+      <tbody>${roD.list.map((x, i) => `<tr><td class="no">${i + 1}</td><td><input class="inp" data-n="${i}" value="${esc(x.n)}" aria-label="${i + 1}번 이름"></td>${roD.evs.map(e => `<td><input type="checkbox" data-i="${i}" data-e="${e.id}" ${x.e[e.id] ? "checked" : ""} aria-label="${i + 1}번 ${esc(e.s)}"></td>`).join("")}<td><input type="checkbox" data-h="${i}" ${x.h ? "checked" : ""} aria-label="${i + 1}번 도우미"></td></tr>`).join("")}</tbody><tfoot><tr></tr></tfoot></table>`;
+    const tm = {};
+    rop.querySelectorAll("[data-n]").forEach(inp => inp.addEventListener("input", () => { const i = +inp.dataset.n; roD.list[i].n = inp.value; clearTimeout(tm[i]); tm[i] = setTimeout(() => cli.send({ t: "ro-set", c, i, n: inp.value }), 350); roStat(); }));
+    rop.querySelectorAll("[data-e]").forEach(b => b.onchange = () => { const i = +b.dataset.i; if (b.checked) roD.list[i].e[b.dataset.e] = true; else delete roD.list[i].e[b.dataset.e]; cli.send({ t: "ro-set", c, i, e: b.dataset.e, v: b.checked }); roStat(); });
+    rop.querySelectorAll("[data-h]").forEach(b => b.onchange = () => { const i = +b.dataset.h; roD.list[i].h = b.checked; cli.send({ t: "ro-set", c, i, h: b.checked }); roStat(); });
+    roStat();
+  }
+  $("pRo").onclick = () => {
+    rop = document.createElement("div"); rop.className = "rop"; rop.style.setProperty("--c", COL(c));
+    rop.innerHTML = `<div class="rh"><b>${c}반 명단 작성</b><span></span><button class="btn sm" id="roX">닫기</button></div><div class="rb"></div>`;
+    document.body.appendChild(rop); roD = null; roPaint(); cli.send({ t: "ro-get", c });
+    $("roX").onclick = () => { rop.remove(); rop = null; };
+  };
   const cli = makeClient(hostId, { t: "hello", role: "tablet", c }, d => {
+    if (d && d.t === "ro") { if (rop && !roD) { roD = d; roPaint(); } return; }
+    if (d && d.t === "ro-err") { if (rop) rop.querySelector(".rh span").textContent = d.m || "저장하지 못했어요"; return; }
     if (!d || d.t !== "st") return;
     const prevArr = st.arr;
     st = d;
@@ -993,11 +1234,16 @@ if (TABLET) {
   $("pArr").addEventListener("pointerdown", e => { e.preventDefault(); if (sent) return; sent = true; $("pArr").disabled = true; $("pMsg").textContent = "보내는 중…"; cli.send({ t: "arrive", c }); setTimeout(() => { if (sent && st.arr == null) { sent = false; paint(); } }, 3000); });
   addEventListener("pointerdown", () => wake(), { once: true });
   document.addEventListener("visibilitychange", () => { if (!document.hidden) wake(); });
+  let ac0 = null;
   $("pMic").onclick = async () => {
+    try { ac0 = ac0 || new (window.AudioContext || window.webkitAudioContext)(); ac0.resume(); } catch (e) {}
     let stream;
     try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }); }
     catch (e) { $("pSub").textContent = "마이크를 허용해 주세요. 주소창의 자물쇠 → 마이크 허용 후 다시 누르세요."; return; }
-    const ac = new (window.AudioContext || window.webkitAudioContext)();
+    const ac = ac0 || new (window.AudioContext || window.webkitAudioContext)();
+    try { await ac.resume(); } catch (e) {}
+    addEventListener("pointerdown", () => { if (ac.state !== "running") ac.resume(); });
+    window.__ac = ac;
     const an = ac.createAnalyser(); an.fftSize = 1024; ac.createMediaStreamSource(stream).connect(an);
     const buf = new Float32Array(an.fftSize); let lvl = 0;
     mic = true; paint(); wake();
@@ -1017,20 +1263,38 @@ if (TABLET) {
 
 /* ================= 휴대폰 리모컨 ================= */
 else if (REMOTE) {
-  const hostId = qs.get("host"), pin = qs.get("rc");
+  const hostId = qs.get("host");
+  let pin = ""; try { pin = localStorage.getItem("sportsday-rc-pw") || ""; } catch (e) {}
+  const hello = { t: "hello", role: "remote", pin };
   document.title = "리모컨 · 체육대회";
-  const rm = document.createElement("div"); rm.className = "rmt"; document.body.appendChild(rm);
+  const rmw = document.createElement("div"); rmw.className = "rmt"; document.body.appendChild(rmw);
+  rmw.innerHTML = `<div class="hd"><b id="rmTt">리모컨</b><span id="rmNet"></span></div>
+    <div class="sec" id="rmPadSec" hidden><h3><span class="dot" style="background:var(--ink)"></span>원격 조작 (마우스·스크롤)</h3>
+      <div class="padw"><div class="pad" id="rmPad"><span class="tp" id="rmTp"></span><span>여기를 문지르면 본 화면 커서가 움직여요<br>톡 치면 클릭 · 두 손가락으로 밀면 스크롤</span></div>
+      <div class="strip" id="rmStrip">▲<br><br>밀어서<br>스크롤<br><br>▼</div></div>
+      <div class="g4" style="margin-top:8px"><button class="sbtn" data-sc="top">⤒ 맨 위</button><button class="sbtn" data-sc="up">▲ 위로</button><button class="sbtn" data-sc="dn">▼ 아래로</button><button class="sbtn" data-sc="bot">⤓ 맨 아래</button></div>
+      <div class="g2" style="margin-top:8px"><button class="btn gold" id="rmClick">클릭</button><button class="btn lt" id="rmCtr">커서 가운데로</button></div>
+      <p class="rmhint">스크롤은 커서가 있는 곳(표나 창)을 먼저 움직이고, 없으면 지금 화면 전체를 움직입니다.</p></div>
+    <div id="rmDyn"></div>`;
+  const rm = $("rmDyn");
   let st = null, base = 0, raf = 0, net = "연결 중…", denied = false, lastKey = "";
   const send = (a, x) => cli.send({ t: "cmd", a, ...(x || {}) });
   const sec = (title, color, inner) => `<div class="sec"><h3><span class="dot" style="background:${color}"></span>${title}</h3>${inner}</div>`;
   function paint() {
     cancelAnimationFrame(raf);
-    if (denied) { rm.innerHTML = `<div class="hd"><b>리모컨</b></div><div class="msg">리모컨 비밀번호(PIN)가 맞지 않아요. 본 화면의 설정·백업 → 휴대폰 리모컨에서 QR을 다시 찍어 주세요.</div>`; return; }
-    if (!st) { rm.innerHTML = `<div class="hd"><b>리모컨</b><span>${esc(net)}</span></div><div class="msg">본 화면에 연결하는 중입니다. 본 화면이 https 주소로 열려 있어야 합니다.</div>`; return; }
+    $("rmPadSec").hidden = !st || denied || !hello.pin; $("rmNet").textContent = denied ? "" : net; $("rmTt").textContent = st && !denied ? st.title + " 리모컨" : "리모컨";
+    if (denied || !hello.pin) {
+      if ($("rmPw")) return;
+      rm.innerHTML = `<div class="pinbox"><h3 style="justify-content:center">관리자 비밀번호</h3><p class="ph">${denied && hello.pin ? "비밀번호가 맞지 않아요. 다시 입력하세요." : "선생님 리모컨은 관리자 비밀번호를 알아야 쓸 수 있어요."}</p>
+        <input class="inp" id="rmPw" type="password" inputmode="numeric" autocomplete="off" maxlength="12" aria-label="관리자 비밀번호"><button class="btn gold big" id="rmPwGo">연결</button></div>`;
+      const go = () => { const v = $("rmPw").value.trim(); if (!v) return; hello.pin = v; denied = false; try { localStorage.setItem("sportsday-rc-pw", v); } catch (e) {} rm.innerHTML = `<div class="msg">확인하는 중…</div>`; cli.reconnect(); };
+      $("rmPwGo").onclick = go; $("rmPw").addEventListener("keydown", e => { if (e.key === "Enter") go(); }); setTimeout(() => $("rmPw") && $("rmPw").focus(), 50);
+      return;
+    }
+    if (!st) { rm.innerHTML = `<div class="msg">본 화면에 연결하는 중입니다. 본 화면이 https 주소로 열려 있어야 합니다.</div>`; return; }
     const tr = st.tr, run = tr.ph === "run", cnt = tr.ph === "count";
     const tiles = [1,2,3,4,5,6,7,8,9,10].map(c => { const a = tr.arr[c]; return `<button class="ct${a != null ? " in" : ""}" style="--c:${COL(c)}" data-undo="${c}">${c}반<small>${a != null ? a.toFixed(1) + "초 · " + (tr.rk[c] || "") + "등" : (st.tabs[c - 1] ? (run ? "달리는 중" : "연결됨") : "미연결")}</small></button>`; }).join("");
-    rm.innerHTML = `<div class="hd"><b>${esc(st.title)} 리모컨</b><span>${esc(net)}</span></div>
-    ${sec("화면 이동", "var(--gold)", `<div class="g2"><button class="btn lt" data-a="prev">◀ 이전</button><button class="btn lt" data-a="next">다음 ▶</button></div>
+    rm.innerHTML = `${sec("화면 이동", "var(--gold)", `<div class="g2"><button class="btn lt" data-a="prev">◀ 이전</button><button class="btn lt" data-a="next">다음 ▶</button></div>
       <div class="g3" style="margin-top:8px">${st.slides.map(s => `<button class="sbtn${s.id === st.cur ? " on" : ""}" data-go="${s.id}">${esc(s.t)}</button>`).join("")}</div>
       <div class="g2" style="margin-top:8px"><button class="btn ${st.scr ? "" : "gold"}" data-a="scr">${st.scr ? "스크린 모드 끄기" : "스크린 모드 (큰 글씨)"}</button><button class="btn lt" data-go="board">순위표 띄우기</button></div>`)}
     ${sec("기록 경기", "var(--coral)", `<select class="sel" id="rmEv" ${run || cnt ? "disabled" : ""}>${tr.evs.map(e => `<option value="${e.id}" ${e.id === tr.ev ? "selected" : ""}>${esc(e.n)}</option>`).join("")}</select>
@@ -1055,11 +1319,39 @@ else if (REMOTE) {
     const sel = $("rmEv"); if (sel) sel.onchange = () => send("tr-ev", { id: sel.value });
     if (run) { base = performance.now() - tr.el; const t = () => { const el = $("rmClk"); if (el) el.textContent = fmtClock((performance.now() - base) / 1000); raf = requestAnimationFrame(t); }; t(); }
   }
-  const cli = makeClient(hostId, { t: "hello", role: "remote", pin }, d => {
+  const cli = makeClient(hostId, hello, d => {
     if (!d) return;
-    if (d.t === "denied") { denied = true; paint(); return; }
-    if (d.t === "st") { const key = JSON.stringify({ ...d, tr: { ...d.tr, el: 0 } }); if (key === lastKey && d.tr.ph !== "count") return; lastKey = key; const keepScroll = rm.scrollTop; st = d; paint(); rm.scrollTop = keepScroll; }
-  }, (t, ok) => { net = ok ? "연결됨" : t; if (!st) paint(); else { const s = rm.querySelector(".hd span"); if (s) s.textContent = net; } });
+    if (d.t === "denied") { denied = true; st = null; try { localStorage.removeItem("sportsday-rc-pw"); } catch (e) {} paint(); return; }
+    if (d.t === "st") { const key = JSON.stringify({ ...d, tr: { ...d.tr, el: 0 } }); if (key === lastKey && d.tr.ph !== "count") return; lastKey = key; const keepScroll = rmw.scrollTop; st = d; paint(); rmw.scrollTop = keepScroll; }
+  }, (t, ok) => { net = ok ? "연결됨" : t; if (!st) paint(); else $("rmNet").textContent = net; });
+  /* --- 원격 조작: 터치패드 · 스크롤 막대 --- */
+  const acc = { dx: 0, dy: 0, sx: 0, sy: 0 }; let flushQ = 0;
+  const flush = () => { flushQ = 0;
+    if (acc.dx || acc.dy) { send("mv", { dx: Math.round(acc.dx), dy: Math.round(acc.dy) }); acc.dx = acc.dy = 0; }
+    if (acc.sx || acc.sy) { send("sc", { dx: Math.round(acc.sx), dy: Math.round(acc.sy) }); acc.sx = acc.sy = 0; } };
+  const queue = () => { if (!flushQ) flushQ = setTimeout(flush, 33); };
+  const speed = d => d * (2.2 + Math.min(3, Math.abs(d) / 6));
+  const pad = $("rmPad"), tp = $("rmTp"), pts = new Map(); let t0 = 0, moved = 0, multi = false;
+  pad.addEventListener("pointerdown", e => { e.preventDefault(); try { pad.setPointerCapture(e.pointerId); } catch (x) {}
+    if (!pts.size) { t0 = performance.now(); moved = 0; multi = false; }
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (pts.size > 1) multi = true; pad.classList.add("act");
+    const r = pad.getBoundingClientRect(); tp.style.left = (e.clientX - r.left) + "px"; tp.style.top = (e.clientY - r.top) + "px"; tp.style.opacity = 1; });
+  pad.addEventListener("pointermove", e => { const p = pts.get(e.pointerId); if (!p) return; e.preventDefault();
+    const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY; moved += Math.abs(dx) + Math.abs(dy);
+    const r = pad.getBoundingClientRect(); tp.style.left = (e.clientX - r.left) + "px"; tp.style.top = (e.clientY - r.top) + "px";
+    if (pts.size > 1) { acc.sx -= dx * 2.5 / pts.size; acc.sy -= dy * 2.5 / pts.size; } else if (!multi) { acc.dx += speed(dx); acc.dy += speed(dy); }
+    queue(); });
+  const padUp = e => { if (!pts.has(e.pointerId)) return; pts.delete(e.pointerId);
+    if (!pts.size) { pad.classList.remove("act"); tp.style.opacity = 0;
+      if (e.type === "pointerup" && !multi && moved < 8 && performance.now() - t0 < 280) { flush(); send("click"); } } };
+  ["pointerup", "pointercancel", "lostpointercapture"].forEach(t => pad.addEventListener(t, padUp));
+  const strip = $("rmStrip"); let sy = null, sid = null;
+  strip.addEventListener("pointerdown", e => { e.preventDefault(); sid = e.pointerId; sy = e.clientY; try { strip.setPointerCapture(e.pointerId); } catch (x) {} strip.classList.add("act"); });
+  strip.addEventListener("pointermove", e => { if (e.pointerId !== sid || sy === null) return; e.preventDefault(); const dy = e.clientY - sy; sy = e.clientY; acc.sy -= dy * 4; queue(); });
+  ["pointerup", "pointercancel", "lostpointercapture"].forEach(t => strip.addEventListener(t, e => { if (e.pointerId !== sid) return; sy = null; sid = null; strip.classList.remove("act"); }));
+  rmw.querySelectorAll("[data-sc]").forEach(b => b.onclick = () => send("sc", { to: b.dataset.sc }));
+  $("rmClick").onclick = () => send("click");
+  $("rmCtr").onclick = () => send("mv", { ctr: 1 });
   paint();
 }
 
@@ -1074,19 +1366,18 @@ const DEF_EV = () => [
   { id: "limbo", no: 4, part: "1", name: "림보", short: "림보", people: "반당 2명", need: 2, gear: "림보", prep: "8", note: "", mode: "rank", better: "low", unit: "", w: 1 },
   { id: "balloon", no: 5, part: "1", name: "풍선 날려 종이컵 탑 쓰러뜨리기", short: "풍선 컵탑", people: "반당 3명", need: 3, gear: "풍선, 종이컵", prep: "4,10", note: "4반·10반 공동 준비", mode: "rank", better: "high", unit: "개", w: 1 },
   { id: "postit", no: 6, part: "1", name: "포스트잇 떼기", short: "포스트잇", people: "반당 3명", need: 3, gear: "포스트잇", prep: "9", note: "", mode: "rank", better: "high", unit: "개", w: 1 },
-  { id: "legs", no: 7, part: "1", name: "2인3각 왕복", short: "2인3각", people: "반당 10명", need: 10, gear: "2인3각 띠", prep: "5", note: "", mode: "record", better: "low", unit: "초", w: 1 },
-  { id: "pyramid", no: 8, part: "1", name: "인간 피라미드 만들기", short: "인간 피라미드", people: "반당 10명", need: 10, gear: "", prep: "", note: "제한 시간 안에 완성", mode: "record", better: "low", unit: "초", w: 1 },
-  { id: "shape", no: 9, part: "1", name: "합심해서 도형 만들기", short: "도형 만들기", people: "반 전체", need: 0, gear: "", prep: "", note: "", mode: "rank", better: "low", unit: "", w: 1 },
-  { id: "notdari", no: 10, part: "1", name: "놋다리 밟기", short: "놋다리 밟기", people: "반 전체", need: 0, gear: "", prep: "", note: "", mode: "record", better: "low", unit: "초", w: 1 },
-  { id: "derby", no: 11, part: "1", name: "함성 경마", short: "함성 경마", people: "반 전체", need: 0, gear: "태블릿 10대, 노트북·스크린(본 화면)", prep: "", note: "10개 반 동시 진행 · 반별 태블릿 QR 접속", mode: "rank", better: "low", unit: "", w: 1 },
-  { id: "flip", no: 12, part: "2", name: "판 뒤집기", short: "판 뒤집기", people: "반당 2명", need: 2, gear: "판뒤집기용 판", prep: "6", note: "홀수 반 vs 짝수 반", mode: "team", ta: "홀수 반", tb: "짝수 반", A: [1,3,5,7,9], w: 1 },
-  { id: "relay", no: 13, part: "2", name: "이어달리기", short: "이어달리기", people: "반당 2명", need: 2, gear: "배턴 10개", prep: "7", note: "앞반 vs 뒷반", mode: "team", ta: "앞반", tb: "뒷반", A: [1,2,3,4,5], w: 1 },
-  { id: "close", no: 14, part: "close", name: "폐회", desc: "점수 발표 / 시상 / 정리", people: "전원", mode: "none" }
+  { id: "jine", no: 7, part: "1", name: "6인 지네 달리기", short: "지네 달리기", people: "반당 6명", need: 6, gear: "발목 묶는 띠", prep: "5", note: "", mode: "record", better: "low", unit: "초", w: 1 },
+  { id: "earth", no: 8, part: "1", name: "지구는 만원", short: "지구는 만원", people: "반 전체", need: 0, gear: "요가매트", prep: "", note: "", mode: "record", better: "high", unit: "명", w: 1 },
+  { id: "pingpong", no: 9, part: "1", name: "탁구공 탈출시키기", short: "탁구공 탈출", people: "반당 3명", need: 3, gear: "탁구공 100개, 박스, 벨트", prep: "", note: "", mode: "record", better: "high", unit: "개", w: 1 },
+  { id: "derby", no: 10, part: "1", name: "함성 경마", short: "함성 경마", people: "반 전체", need: 0, gear: "태블릿 10대, 노트북·스크린(본 화면)", prep: "", note: "10개 반 동시 진행 · 반별 태블릿 QR 접속", mode: "rank", better: "low", unit: "", w: 1 },
+  { id: "flip", no: 11, part: "2", name: "판 뒤집기", short: "판 뒤집기", people: "반당 2명", need: 2, gear: "판뒤집기용 판", prep: "6", note: "홀수 반 vs 짝수 반", mode: "team", ta: "홀수 반", tb: "짝수 반", A: [1,3,5,7,9], w: 1 },
+  { id: "relay", no: 12, part: "2", name: "이어달리기", short: "이어달리기", people: "반당 2명", need: 2, gear: "배턴 10개", prep: "7", note: "앞반 vs 뒷반", mode: "team", ta: "앞반", tb: "뒷반", A: [1,2,3,4,5], w: 1 },
+  { id: "close", no: 13, part: "close", name: "폐회", desc: "점수 발표 / 시상식 / 정리", people: "전원", mode: "none" }
 ];
-const DEF_TODO = () => ["림보 준비물 정하기", "풍선 컵탑 준비물 정하기", "제기차기 심판 선정", "인간 피라미드 준비반·제한 시간 정하기", "도형 만들기 준비반·도형·준비물 정하기", "놋다리 밟기 준비반·진행 방식 정하기", "함성 경마 준비반 정하기 · 태블릿 10대 충전"].map(t => ({ t, d: false }));
+const DEF_TODO = () => ["림보 준비물 정하기", "풍선 컵탑 준비물 정하기", "제기차기 심판 선정", "지구는 만원 요가매트 준비 반 정하기", "함성 경마 준비반 정하기 · 태블릿 10대 충전"].map(t => ({ t, d: false }));
 const RULES = ["즐거운 대회 진행을 위해 스스로 규칙을 준수하기", "다른 반을 존중하기", "승패와 관계없이 집중하고 박수쳐 주기"];
 const blankRoster = () => Object.fromEntries(CLS.map(c => [c, Array.from({ length: 30 }, () => ({ n: "", e: {}, h: false }))]));
-const fresh = () => ({ v: 1, title: "반 대항 체육대회", ev: DEF_EV(), rk: [10,9,8,7,6,5,4,3,2,1], tp: { w: 8, d: 6, l: 4 }, res: {}, ro: blankRoster(), todo: DEF_TODO(), pc: {}, ref: {} });
+const fresh = () => ({ v: 3, title: "반 대항 체육대회", ev: DEF_EV(), rk: [10,9,8,7,6,5,4,3,2,1], tp: { w: 8, d: 6, l: 4 }, res: {}, ro: blankRoster(), todo: DEF_TODO(), pc: {}, ref: {} });
 
 let S;
 try { S = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { S = null; }
@@ -1095,6 +1386,17 @@ const normalize = d => {
   if (!d || typeof d !== "object") return f;
   const o = { ...f, ...d };
   if (!Array.isArray(o.ev) || !o.ev.length) o.ev = f.ev;
+  if ((+d.v || 1) < 2) { /* 12-21 종목 확정: 2인3각→6인 지네, 지구는 만원 추가, 피라미드·도형 보류, 놋다리 삭제 */
+    const old = Object.fromEntries(o.ev.map(e => [e.id, e]));
+    o.ev = f.ev.map(e => old[e.id] && e.id !== "close" ? { ...old[e.id], no: e.no } : e);
+    if (Array.isArray(o.todo)) { o.todo = o.todo.filter(t => !/피라미드|도형|놋다리/.test(t.t)); if (!o.todo.some(t => /지구는 만원/.test(t.t))) o.todo.push({ t: "지구는 만원 요가매트 준비 반 정하기", d: false }); }
+    o.v = 2;
+  }
+  if ((+o.v || 1) < 3) { /* 12-21 오후: 탁구공 탈출시키기 추가 */
+    if (!o.ev.some(e => e.id === "pingpong")) { const def = f.ev.find(e => e.id === "pingpong"), at = o.ev.findIndex(e => e.id === "derby"); o.ev.splice(at < 0 ? o.ev.length - 1 : at, 0, def); }
+    o.ev.forEach(e => { const d0 = f.ev.find(x => x.id === e.id); if (d0) e.no = d0.no; });
+    o.v = 3;
+  }
   if (!Array.isArray(o.rk) || o.rk.length !== 10) o.rk = f.rk;
   o.tp = { ...f.tp, ...(o.tp || {}) };
   o.res = o.res && typeof o.res === "object" ? o.res : {};
@@ -1109,6 +1411,76 @@ const R = id => (S.res[id] = S.res[id] || { vals: {}, ranks: {}, win: "", locked
 const EVS = () => S.ev.filter(e => e.mode !== "none" || e.part === "1" || e.part === "2");
 const SCORED = () => S.ev.filter(e => e.mode && e.mode !== "none");
 const prepOf = e => String(e.prep || "").split(/[^0-9]+/).map(Number).filter(n => n >= 1 && n <= 10);
+
+/* ---------- 경기 방법 (학생용) ---------- */
+const howOf = e => e.how || HOWTO[e.id] || {};
+const HOWTO = {
+  vest: { rank: "빨리 끝낸 반이 높은 순위", steps: ["반 전원이 한 줄로 서서 옆 사람과 손을 잡습니다. 맨 앞 사람이 조끼를 입고 있습니다.", "출발 신호에 조끼를 입은 사람이 다음 사람과 손을 잡은 채로 조끼를 뒤집어 벗기며 다음 사람에게 입혀서 넘깁니다.", "같은 방법으로 줄 끝까지 조끼를 넘깁니다.", "마지막 사람이 조끼를 다 입으면 반 태블릿의 도착!을 누릅니다."], foul: "조끼를 넘기는 동안 잡은 손을 놓으면 그 자리에서 다시 넘깁니다." },
+  hoop: { rank: "빨리 끝낸 반이 높은 순위", steps: ["반 전원이 손을 잡고 한 줄(또는 둥글게)로 섭니다. 첫 사람 팔에 훌라후프를 겁니다.", "출발 신호에 손을 놓지 않고 몸을 통과시키며 훌라후프를 옆 사람에게 넘깁니다.", "훌라후프가 마지막 사람까지 통과하면 도착!을 누릅니다."], foul: "손을 놓거나 손으로 후프를 잡아 넘기면 반칙입니다. 반별 심판이 보고 그 자리에서 다시 하게 합니다." },
+  jegi: { rank: "많이 찬 반이 높은 순위", steps: ["5명이 차례대로 제기를 찹니다.", "제기가 땅에 떨어질 때까지 찬 개수를 셉니다.", "5명의 개수를 모두 더한 것이 우리 반 기록입니다."], foul: "손이나 팔로 제기를 건드리면 거기서 끝납니다. 심판이 개수를 셉니다." },
+  limbo: { rank: "가장 낮은 높이까지 통과한 반이 높은 순위", steps: ["림보 막대 아래를 몸을 뒤로 젖혀 지나갑니다.", "모두 한 번씩 통과하면 막대 높이를 낮춥니다.", "막대를 건드리거나, 손이나 무릎이 바닥에 닿으면 탈락입니다."], foul: "" },
+  balloon: { rank: "종이컵을 많이 쓰러뜨린 반이 높은 순위", steps: ["정해진 선 뒤에서 풍선을 불고 입구를 손으로 잡습니다.", "신호에 손을 놓아 풍선을 날려 종이컵 탑을 쓰러뜨립니다.", "3명이 모두 날린 뒤 쓰러진 종이컵 수를 셉니다."], foul: "선을 넘거나 손·발로 컵을 건드리면 그 기록은 인정하지 않습니다." },
+  postit: { rank: "정해진 시간 안에 많이 뗀 반이 높은 순위", steps: ["정해진 시간 동안 상대(또는 지정된 곳)에 붙은 포스트잇을 뗍니다.", "시간이 끝나면 뗀 포스트잇 수를 셉니다."], foul: "밀거나 잡아당기는 등 몸싸움은 반칙입니다." },
+  jine: { rank: "빨리 끝낸 반이 높은 순위", steps: ["6명이 앞뒤로 한 줄로 서서 앞사람 어깨를 잡습니다.", "왼발은 왼발끼리, 오른발은 오른발끼리 발목을 띠로 묶어 한 몸(지네)이 됩니다.", "출발 신호에 구령을 맞춰 반환점을 돌아 출발선으로 돌아옵니다.", "맨 뒷사람까지 출발선을 넘으면 도착!을 누릅니다."], foul: "띠가 풀리거나 어깨를 놓치면 그 자리에서 다시 묶고 출발합니다. 넘어지면 무리하지 말고 함께 일어나서 갑니다." },
+  earth: { rank: "매트 위에 많이 올라선 반이 높은 순위", steps: ["바닥에 요가매트 한 장을 펼쳐 둡니다.", "출발 신호에 반 친구들이 매트 위로 최대한 많이 올라섭니다.", "모두 올라서면 5초 동안 버팁니다. 매트 밖 바닥에 몸이 닿지 않아야 합니다.", "성공한 인원 수를 셉니다."], foul: "매트 밖 바닥에 발이나 손이 닿은 사람은 인원에서 빠집니다. 친구를 밀거나 업거나 들어 올리면 안 됩니다." },
+  pingpong: { rank: "탁구공을 많이 떨어뜨린 반이 높은 순위", steps: ["탁구공이 들어 있는 박스를 벨트로 허리에 멥니다.", "출발 신호에 발을 땅에서 떼지 않고 몸만 흔들어 박스 안의 탁구공을 떨어뜨립니다.", "정해진 시간이 끝나면 떨어뜨린 탁구공 개수를 셉니다."], foul: "손으로 박스나 공을 건드리거나 발을 땅에서 떼면(점프) 반칙입니다." },
+  derby: { rank: "결승선에 먼저 들어온 반이 높은 순위", steps: ["반 태블릿에서 ‘마이크 켜고 응원 참가’를 눌러 둡니다.", "출발 신호가 나오면 반 전체가 태블릿을 향해 크게 응원합니다.", "소리가 클수록 큰 화면 속 우리 반 말이 빨리 달립니다."], foul: "태블릿을 두드리거나 물건으로 소리를 내면 반칙입니다. 목소리로만 응원해요." },
+  flip: { rank: "끝났을 때 우리 팀 색 판이 더 많은 팀이 승리", steps: ["바닥에 판을 절반씩 두 색으로 깔아 둡니다. 팀마다 자기 색을 정합니다.", "시작 신호부터 정해진 시간 동안 상대 팀 색 판을 우리 팀 색으로 뒤집습니다.", "종료 신호가 울리면 바로 손을 떼고 판 수를 셉니다."], foul: "판을 누르고 있거나 밟거나 상대를 밀면 반칙입니다. 종료 신호 뒤에 뒤집은 판은 세지 않습니다." },
+  relay: { rank: "마지막 주자가 먼저 들어온 팀이 승리", steps: ["팀마다 달리는 순서를 정하고, 첫 주자가 배턴을 들고 출발선에 섭니다.", "정해진 거리를 달려 다음 주자에게 배턴을 건넵니다.", "10번째 주자가 먼저 결승선을 통과한 팀이 이깁니다."], foul: "배턴은 정해진 구역 안에서만 주고받습니다. 다른 팀 레인으로 들어가 방해하면 반칙입니다." }
+};
+function renderHowto() {
+  const ev = SCORED(), card = e => { const h = howOf(e), team = e.mode === "team";
+    return `<div class="hcard" style="--c:${e.part === "2" ? "var(--indigo)" : "var(--coral)"}"><h4><span>${String(e.no).padStart(2, "0")}</span>${esc(e.name)}</h4>
+      <div class="hm"><span>참가 ${esc(e.people || "-")}</span>${e.gear ? `<span>준비물 ${esc(e.gear)}</span>` : ""}${team ? `<span>${esc(e.ta || "A팀")} vs ${esc(e.tb || "B팀")}</span>` : ""}${h.rank ? `<span>${esc(h.rank)}</span>` : ""}</div>
+      ${h.steps ? `<ol>${h.steps.map(t => `<li>${esc(t).replace("도착!", "<b>도착!</b>")}</li>`).join("")}</ol>` : `<p class="muted">${esc(e.note || "대회 날 선생님 안내를 따르세요.")}</p>`}
+      ${h.foul ? `<div class="foul">⚠ ${esc(h.foul)}</div>` : ""}</div>`; };
+  $("howBox").innerHTML = `<div class="rules" style="margin-top:22px">${RULES.map((t, i) => `<div class="rule" style="--c:${["var(--gold)", "var(--coral)", "var(--teal)"][i]}"><div class="k">0${i + 1}</div><p>${esc(t)}</p></div>`).join("")}</div>
+    <div class="nt" style="margin-top:16px">⏱ <b>시간 재는 종목</b>은 선생님이 출발 신호를 주면 시계가 돌고, 우리 반 마지막 주자가 들어오는 순간 반 태블릿 담당 학생이 <b>도착!</b>을 <b>딱 한 번</b> 누릅니다. 순위 점수는 1등 ${S.rk[0]}점부터 10등 ${S.rk[9]}점까지입니다.</div>
+    <div class="how-h"><span class="dot" style="background:var(--coral)"></span>1부 반별 종목</div><div class="how">${ev.filter(e => e.part !== "2").map(card).join("")}</div>
+    <div class="how-h"><span class="dot" style="background:var(--indigo)"></span>2부 팀별 종목</div><div class="how">${ev.filter(e => e.part === "2").map(card).join("")}</div>`;
+}
+function renderGear() {
+  const ev = SCORED();
+  $("gearTb").innerHTML = `<thead><tr><th>번호</th><th>종목</th><th>참가</th><th>준비물</th><th>준비 반</th></tr></thead><tbody>${ev.map(e => `<tr><td class="c1">${e.no}</td><td class="c1">${esc(e.name)}</td><td>${esc(e.people || "-")}</td><td>${esc(e.gear || "미정")}</td><td>${prepOf(e).length ? prepOf(e).map(c => c + "반").join(", ") : "미정"}</td></tr>`).join("")}</tbody>`;
+  $("gearCls").innerHTML = CLS.map(c => { const mine = ev.filter(e => prepOf(e).includes(c)); return `<div style="--c:${COL(c)}"><b>${c}반</b>${mine.length ? mine.map(e => `${esc(e.short || e.name)} · ${esc(e.gear || "준비물 미정")}`).join("<br>") : "맡은 준비 없음"}</div>`; }).join("");
+}
+
+/* ---------- 관리자 잠금 (비밀번호) ---------- */
+const ADM_OK = () => ADM.ok;
+const pwHash = t => { let h = 0x811c9dc5; for (const ch of "sportsday:" + t) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } return h.toString(16); };
+const ADMIN_H = "ed00541b";
+const ADMIN_SLIDES = new Set(["live", "rec", "race", "prep", "award", "setup"]);
+const ADM = { ok: false };
+try { ADM.ok = sessionStorage.getItem("sportsday-admin") === "1"; } catch (e) {}
+const isAdminPw = t => pwHash(String(t || "").trim()) === ADMIN_H;
+function admPaint() {
+  const b = $("admBtn"); if (b) { b.classList.toggle("on", ADM.ok); b.innerHTML = ADM.ok ? "🔓 관리자 모드" : "🔒 관리자"; b.title = ADM.ok ? "눌러서 관리자 모드 끝내기" : "관리자 비밀번호 입력"; }
+  document.querySelectorAll("#menu button").forEach(m => { const sl = window.__deck && window.__deck.slides[+m.dataset.i]; if (sl) m.textContent = sl.dataset.title + (ADMIN_SLIDES.has(sl.id) && !ADM.ok ? " 🔒" : ""); });
+}
+function askAdmin(then) {
+  modal(`<h3>관리자 비밀번호</h3><p>이 화면은 선생님(관리자)만 쓸 수 있어요. 비밀번호를 입력하세요.</p>
+    <input class="inp pwin" id="admPw" type="password" inputmode="numeric" autocomplete="off" maxlength="12" aria-label="관리자 비밀번호"><div class="pwerr" id="admErr"></div>
+    <div class="bar-acts"><button class="btn teal" id="admOk">확인</button><button class="btn lt" id="admNo">취소</button></div>`, () => {
+    const go = () => { if (isAdminPw($("admPw").value)) { ADM.ok = true; try { sessionStorage.setItem("sportsday-admin", "1"); } catch (e) {} ov.classList.remove("show"); admPaint(); toast("관리자 모드"); then && then(); } else { $("admErr").textContent = "비밀번호가 맞지 않아요."; $("admPw").value = ""; $("admPw").focus(); } };
+    $("admOk").onclick = go; $("admPw").addEventListener("keydown", e => { if (e.key === "Enter") go(); });
+    $("admNo").onclick = () => ov.classList.remove("show"); setTimeout(() => $("admPw") && $("admPw").focus(), 50);
+  });
+}
+/* ---------- 인쇄: 관리자 모드면 모든 화면, 아니면 학생용 화면만 ---------- */
+document.querySelectorAll(".slide").forEach(sl => { if (ADMIN_SLIDES.has(sl.id)) sl.classList.add("adm-sl"); });
+addEventListener("beforeprint", () => document.body.classList.toggle("pr-noadm", !ADM.ok));
+addEventListener("afterprint", () => document.body.classList.remove("pr-noadm"));
+function printAll() {
+  const go = () => { ov.classList.remove("show"); setTimeout(() => print(), 250); };
+  if (ADM.ok) return go();
+  modal(`<h3>어떤 화면을 인쇄할까요?</h3><p>관리자 화면(경기 진행·기록 입력·준비·함성 경마·시상식·설정)까지 인쇄하려면 관리자 비밀번호가 필요해요.</p>
+    <div class="bar-acts"><button class="btn teal" id="prAll">관리자 화면까지</button><button class="btn lt" id="prPub">학생용 화면만</button><button class="btn lt" id="prNo">취소</button></div>`, () => {
+    $("prAll").onclick = () => askAdmin(go); $("prPub").onclick = go; $("prNo").onclick = () => ov.classList.remove("show");
+  });
+}
+if ($("prt")) $("prt").onclick = printAll;
+window.__adm = { need: id => ADMIN_SLIDES.has(id) && !ADM.ok && !window.__forceNav, ask: askAdmin, paint: () => admPaint(),
+  toggle: () => { if (!ADM.ok) return askAdmin(); confirmBox("관리자 모드를 끝낼까요?", "기록 입력·경기 진행·설정 화면이 다시 잠깁니다.", "끝내기", () => { ADM.ok = false; try { sessionStorage.removeItem("sportsday-admin"); } catch (e) {} admPaint(); const dk = window.__deck; if (dk && ADMIN_SLIDES.has(dk.cur())) dk.goId("cover"); }); } };
 
 /* ---------- 저장 ---------- */
 let svT = null, toastT = null;
@@ -1340,6 +1712,9 @@ $("allCheck").onclick = () => {
   save(`${curCls}반 전체 종목 체크`); renderRoster();
 };
 
+let roRT = 0;
+function roRemote(c) { clearTimeout(roRT); roRT = setTimeout(() => { if (window.__deck && window.__deck.cur() === "roster" && curCls === c && !(document.activeElement && $("rostTb").contains(document.activeElement))) renderRoster(); else rosterStats(); }, 300); }
+
 /* ---------- 4. 준비 · 체크리스트 ---------- */
 function renderPrep() {
   const ev = SCORED();
@@ -1361,6 +1736,38 @@ const addTodo = () => { const v = $("todoIn").value.trim(); if (!v) return; S.to
 $("todoAdd").onclick = addTodo; $("todoIn").addEventListener("keydown", e => { if (e.key === "Enter") addTodo(); });
 
 /* ---------- 6. 설정 ---------- */
+/* ---------- 경기 방법 · 안내 문구 편집 (관리자) ---------- */
+let edEv = null;
+function renderEditor() {
+  const ev = SCORED(); if (!ev.length) { $("edChips").innerHTML = ""; $("edBox").innerHTML = ""; return; }
+  if (!ev.some(e => e.id === edEv)) edEv = ev[0].id;
+  const e = ev.find(x => x.id === edEv), h = howOf(e);
+  $("edChips").innerHTML = ev.map(x => `<button class="chip${x.id === edEv ? " on" : ""}" data-ed="${x.id}">${x.no}. ${esc(x.short || x.name)}${x.how ? '<span class="ok">수정됨</span>' : ""}</button>`).join("");
+  $("edChips").querySelectorAll("[data-ed]").forEach(b => b.onclick = () => { edEv = b.dataset.ed; renderEditor(); });
+  $("edBox").innerHTML = `<div class="ed-grid">
+      <label><span class="flb">종목 이름</span><input class="inp" data-f="name" value="${esc(e.name || "")}"></label>
+      <label><span class="flb">짧은 이름 (표·버튼용)</span><input class="inp" data-f="short" value="${esc(e.short || "")}"></label>
+      <label><span class="flb">참가 인원 (안내 문구)</span><input class="inp" data-f="people" value="${esc(e.people || "")}" placeholder="예) 반당 3명, 반 전체"></label>
+      <label><span class="flb">준비물</span><input class="inp" data-f="gear" value="${esc(e.gear || "")}"></label>
+      <label><span class="flb">준비 반</span><input class="inp" data-f="prep" value="${esc(e.prep || "")}" placeholder="예) 4,10"></label>
+      <label><span class="flb">메모 (진행 순서 화면에 표시)</span><input class="inp" data-f="note" value="${esc(e.note || "")}"></label>
+    </div>
+    <label class="ed-wide"><span class="flb">순위 정하는 방법</span><input class="inp" data-h="rank" value="${esc(h.rank || "")}"></label>
+    <label class="ed-wide"><span class="flb">경기 방법 (한 줄에 한 단계)</span><textarea class="inp" data-h="steps">${esc((h.steps || []).join("\n"))}</textarea></label>
+    <label class="ed-wide"><span class="flb">반칙 · 주의할 점</span><textarea class="inp sm" data-h="foul">${esc(h.foul || "")}</textarea></label>
+    <div class="bar-acts" style="margin-top:14px"><button class="btn teal" id="edSave">저장</button>${e.how ? '<button class="btn lt" id="edReset">경기 방법 처음 문구로 되돌리기</button>' : ""}<span class="muted">참가 인원 숫자(명단 확인용)는 위 표의 ‘반당 인원’에서 바꿉니다.</span></div>`;
+  $("edSave").onclick = () => {
+    $("edBox").querySelectorAll("[data-f]").forEach(i => { e[i.dataset.f] = i.value.trim(); });
+    if (!e.name) e.name = e.short || "종목";
+    const nh = { rank: $("edBox").querySelector('[data-h="rank"]').value.trim(), steps: $("edBox").querySelector('[data-h="steps"]').value.split("\n").map(t => t.trim()).filter(Boolean), foul: $("edBox").querySelector('[data-h="foul"]').value.trim() };
+    const base = HOWTO[e.id] || {};
+    const same = nh.rank === (base.rank || "") && nh.foul === (base.foul || "") && JSON.stringify(nh.steps) === JSON.stringify(base.steps || []);
+    if (same) delete e.how; else e.how = nh;
+    save(`${e.short || e.name} 안내 문구 저장`); renderAll(); renderSetup(); toast("저장했어요");
+  };
+  if ($("edReset")) $("edReset").onclick = () => confirmBox("처음 문구로 되돌릴까요?", `<b>${esc(e.name)}</b>의 순위 방법·경기 방법·반칙 문구가 처음 상태로 돌아갑니다.`, "되돌리기", () => { delete e.how; save("경기 방법 되돌림"); renderAll(); renderSetup(); });
+}
+
 function renderSetup() {
   $("stTitle").value = S.title;
   $("rkPts").innerHTML = S.rk.map((p, i) => `<label><span class="flb">${i + 1}등</span><input class="inp" type="number" step="0.5" data-rk="${i}" value="${p}"></label>`).join("");
@@ -1391,6 +1798,7 @@ function renderSetup() {
       const c = +b.dataset.ta; e.A = (e.A || []).filter(x => x !== c); if (b.checked) e.A.push(c); e.A.sort((a, b2) => a - b2); save("팀 구성"); renderAll();
     });
   });
+  renderEditor();
 }
 $("stTitle").addEventListener("input", () => { S.title = $("stTitle").value || "반 대항 체육대회"; $("cvTitle").textContent = S.title; save(); renderBoard(); });
 [["tpW", "w"], ["tpD", "d"], ["tpL", "l"]].forEach(([id, k]) => $(id).onchange = () => { S.tp[k] = +$(id).value || 0; save("팀전 점수"); renderAll(); });
@@ -1537,7 +1945,9 @@ function liveTick() { cancelAnimationFrame(liveRaf); $("lvClock").textContent = 
 function renderLive() {
   const e = trEv(), ev = timedEvs(), rk = trRanks();
   $("lvChips").innerHTML = ev.map(x => `<button class="chip${e && x.id === e.id && TR.ph !== "idle" ? " on" : ""}" data-lv="${x.id}">${x.no}. ${esc(x.short || x.name)}${R(x.id).locked ? '<span class="lk">잠금</span>' : hasResult(x) ? '<span class="ok">기록 있음</span>' : ""}</button>`).join("") || '<span class="muted">설정에서 채점 방식이 ‘기록’, 단위가 ‘초’인 종목이 여기에 나옵니다.</span>';
+  if (S.ev.some(x => x.id === "derby")) $("lvChips").insertAdjacentHTML("beforeend", `<button class="chip" data-dv="1" style="border-color:var(--teal);color:#177C6F">🐎 함성 경마${R("derby").locked ? '<span class="lk">잠금</span>' : hasResult(S.ev.find(x => x.id === "derby")) ? '<span class="ok">기록 있음</span>' : ""}</button>`);
   $("lvChips").querySelectorAll("[data-lv]").forEach(b => b.onclick = () => trSelect(b.dataset.lv));
+  const dvc = $("lvChips").querySelector("[data-dv]"); if (dvc) dvc.onclick = () => { if (TR.ph === "run" || TR.ph === "count") { toast("기록 경기가 끝난 뒤에 함성 경마로 가세요"); return; } window.__deck && window.__deck.goId("race"); };
   const idle = TR.ph === "idle" || !e;
   $("lvTitle").innerHTML = idle ? "기록 경기 <em>진행</em>" : `${esc(e.name)} <em>기록 경기</em>`;
   const left = 10 - Object.keys(TR.arr).length;
@@ -1582,10 +1992,15 @@ if (!NET.code) NET.code = Math.random().toString(36).slice(2, 8);
 if (!/^\d{4}$/.test(NET.pin)) NET.pin = String(1000 + Math.floor(Math.random() * 9000));
 const BASE = location.origin + location.pathname;
 const tabletURL = c => `${BASE}?host=${PEER_PREFIX + NET.code}&c=${c}`;
-const remoteURL = () => `${BASE}?host=${PEER_PREFIX + NET.code}&rc=${NET.pin}`;
+const remoteURL = () => `${BASE}?host=${PEER_PREFIX + NET.code}&rc=1`;
 let inFrame = false; try { inFrame = window.top !== window; } catch (e) { inFrame = true; }
 const HTTPS = location.protocol === "https:" && !inFrame;
-const curAct = () => TR.ph !== "idle" ? "timed" : (RC.phase !== "lobby" || (window.__deck && window.__deck.cur() === "race")) ? "derby" : "idle";
+const curAct = () => {
+  if (TR.ph === "count" || TR.ph === "run") return "timed";
+  if ((window.__deck && window.__deck.cur() === "race") || RC.phase === "countdown" || RC.phase === "race") return "derby";
+  if (TR.ph !== "idle") return "timed";
+  return RC.phase === "done" ? "derby" : "idle";
+};
 function tabletState(c) {
   const act = curAct();
   if (act === "timed") { const e = trEv(); return { t: "st", act, ev: e ? (e.short || e.name) : "", ph: TR.ph, n: TR.n, el: trEl(), arr: TR.arr[c] ?? null, rank: trRanks()[c] || 0 }; }
@@ -1611,11 +2026,66 @@ function paintConn() {
   const n = RC.cls.filter(o => o.conn && o.conn.open).length, r = [...NET.remotes].filter(c => c.open).length;
   $("rcConn").textContent = n;
   $("net").innerHTML = HTTPS ? `<span class="dotc${NET.ok ? " on" : ""}"></span>태블릿 ${n}/10 · 리모컨 ${r}` : "";
+  RC.cls.forEach(o => { const t2 = $("ts" + o.c); if (t2) { const on = o.conn && o.conn.open; t2.innerHTML = `<span class="dotc${on ? " on" : ""}"></span>${on ? "연결됨" : "대기"}`; } });
   RC.cls.forEach(o => { const el = $("qs" + o.c); if (el) { const on = o.conn && o.conn.open; el.innerHTML = `<span class="dotc${on ? " on" : ""}"></span>${on ? "연결됨" : "대기"}`; } });
   if (window.__deck && window.__deck.cur() === "live" && TR.ph !== "run") { /* 연결 점만 갱신 */ document.querySelectorAll("#lvGrid .lvt").forEach((b, i) => { const on = RC.cls[i].conn && RC.cls[i].conn.open; const d = b.querySelector(".dotc"); if (d) d.classList.toggle("on", !!on); }); }
 }
-function doCmd(d) {
+/* ---------- 리모컨 원격 조작: 커서 · 클릭 · 스크롤 ---------- */
+const PTR = { x: innerWidth / 2, y: innerHeight / 2, el: null, tm: 0 };
+function ptrShow() {
+  if (!PTR.el) { PTR.el = document.createElement("div"); PTR.el.className = "rptr"; PTR.el.innerHTML = `<i></i><svg viewBox="0 0 24 24"><path d="M3 2l17 9.5-7.4 1.6L9.2 20z" fill="#fff" stroke="#15161E" stroke-width="1.6" stroke-linejoin="round"/></svg>`; document.body.appendChild(PTR.el); }
+  PTR.el.style.transform = `translate(${PTR.x}px,${PTR.y}px)`; PTR.el.classList.add("on");
+  clearTimeout(PTR.tm); PTR.tm = setTimeout(() => PTR.el.classList.remove("on"), 5000);
+}
+function ptrMove(d) {
+  if (d.ctr) { PTR.x = innerWidth / 2; PTR.y = innerHeight / 2; }
+  else { PTR.x = Math.max(0, Math.min(innerWidth - 2, PTR.x + (+d.dx || 0))); PTR.y = Math.max(0, Math.min(innerHeight - 2, PTR.y + (+d.dy || 0))); }
+  ptrShow();
+}
+function ptrHit() { return document.elementFromPoint(Math.round(PTR.x), Math.round(PTR.y)); }
+function canScroll(el, ax) {
+  const cs = getComputedStyle(el), ov = ax === "y" ? cs.overflowY : cs.overflowX;
+  if (!/(auto|scroll)/.test(ov)) return false;
+  return ax === "y" ? el.scrollHeight > el.clientHeight + 1 : el.scrollWidth > el.clientWidth + 1;
+}
+function scrollBase() {
+  if (ov.classList.contains("show")) { const b = [ov, ...ov.querySelectorAll("*")].find(x => canScroll(x, "y")); if (b) return b; }
+  return document.querySelector(".slide.active") || document.scrollingElement;
+}
+function scrollFor(ax) {
+  for (let el = ptrHit(); el && el !== document.body && el !== document.documentElement; el = el.parentElement) if (canScroll(el, ax)) return el;
+  return scrollBase();
+}
+function ptrScroll(d) {
+  if (d.to) {
+    const t = PTR.el && PTR.el.classList.contains("on") ? scrollFor("y") : scrollBase(), h = t.clientHeight * 0.75;
+    const top = { top: 0, bot: t.scrollHeight, up: t.scrollTop - h, dn: t.scrollTop + h }[d.to];
+    if (top != null) t.scrollTo({ top });
+    return;
+  }
+  const dx = +d.dx || 0, dy = +d.dy || 0;
+  if (dy) scrollFor("y").scrollBy({ top: dy });
+  if (dx) scrollFor("x").scrollBy({ left: dx });
+  if (PTR.el && PTR.el.classList.contains("on")) ptrShow();
+}
+function ptrClick() {
+  ptrShow(); const r = PTR.el; r.classList.remove("clk"); void r.offsetWidth; r.classList.add("clk");
+  const el = ptrHit(); if (!el) return;
+  const o = { bubbles: true, cancelable: true, view: window, clientX: PTR.x, clientY: PTR.y, button: 0 };
+  const f = el.closest("input,textarea,select,[contenteditable]");
+  try { el.dispatchEvent(new PointerEvent("pointerdown", o)); } catch (e) {}
+  el.dispatchEvent(new MouseEvent("mousedown", o));
+  if (f) f.focus();
+  try { el.dispatchEvent(new PointerEvent("pointerup", o)); } catch (e) {}
+  el.dispatchEvent(new MouseEvent("mouseup", o));
+  el.dispatchEvent(new MouseEvent("click", o));
+}
+function doCmd(d) { window.__forceNav = true; try { doCmd0(d); } finally { window.__forceNav = false; } }
+function doCmd0(d) {
   const dk = window.__deck;
+  if (d.a === "mv") return ptrMove(d);
+  if (d.a === "sc") return ptrScroll(d);
+  if (d.a === "click") { ptrClick(); setTimeout(pushAll, 120); return; }
   switch (d.a) {
     case "go": dk && dk.goId(String(d.id)); break;
     case "prev": dk && dk.go(dk.idx() - 1); break;
@@ -1638,7 +2108,7 @@ function startNet() {
   try { localStorage.setItem("sportsday-derby-code", NET.code); localStorage.setItem("sportsday-pin", NET.pin); } catch (e) {}
   if (!HTTPS || !window.Peer) { paintConn(); return; }
   if (NET.peer) try { NET.peer.destroy(); } catch (e) {}
-  const p = new Peer(PEER_PREFIX + NET.code); NET.peer = p;
+  const p = new Peer(PEER_PREFIX + NET.code); NET.peer = p; if (typeof renderTabQR === "function" && $("tqBox")) renderTabQR();
   p.on("open", () => { NET.ok = true; paintConn(); });
   p.on("disconnected", () => { NET.ok = false; paintConn(); setTimeout(() => { if (!p.destroyed) p.reconnect(); }, 1500); });
   p.on("error", e => { if (e.type === "unavailable-id") { NET.code = Math.random().toString(36).slice(2, 8); startNet(); toast("방 코드가 바뀌었어요. QR을 다시 찍어 주세요"); } });
@@ -1646,7 +2116,7 @@ function startNet() {
     conn.on("data", d => {
       if (!d || typeof d !== "object") return;
       if (d.t === "hello" && d.role === "remote") {
-        if (String(d.pin) !== NET.pin) { try { conn.send({ t: "denied" }); } catch (e) {} setTimeout(() => { try { conn.close(); } catch (e) {} }, 400); return; }
+        if (!isAdminPw(d.pin)) { try { conn.send({ t: "denied" }); } catch (e) {} setTimeout(() => { try { conn.close(); } catch (e) {} }, 400); return; }
         conn._remote = true; NET.remotes.add(conn); toast("리모컨이 연결됐어요"); pushAll(); return;
       }
       if (conn._remote) { if (d.t === "cmd") doCmd(d); return; }
@@ -1654,6 +2124,12 @@ function startNet() {
       const o = RC.cls[d.c - 1];
       if (d.t === "hello") { if (o.conn && o.conn !== conn) try { o.conn.close(); } catch (e) {} o.conn = conn; pushTablet(o); paintConn(); if (NET.remotes.size) pushAll(); return; }
       if (o.conn !== conn) return;
+      if (d.t === "ro-get") { sendTo(o, { t: "ro", evs: SCORED().map(e => ({ id: e.id, s: e.short || e.name, need: +e.need || 0 })), list: S.ro[o.c].map(x => ({ n: x.n, e: { ...x.e }, h: x.h })) }); return; }
+      if (d.t === "ro-set") { const i = +d.i, x = S.ro[o.c] && S.ro[o.c][i]; if (!x || !(i >= 0 && i < 30)) return;
+        if (typeof d.n === "string") x.n = d.n.slice(0, 20);
+        if (typeof d.e === "string" && SCORED().some(e => e.id === d.e)) { if (d.v) x.e[d.e] = true; else delete x.e[d.e]; }
+        if (typeof d.h === "boolean") x.h = d.h;
+        save(); roRemote(o.c); return; }
       if (d.t === "lvl") { o.v = Math.max(0, Math.min(100, +d.v || 0)); o.at = performance.now(); }
       if (d.t === "arrive") trArrive(o.c);
     });
@@ -1676,16 +2152,76 @@ function showConnect() {
 function renderRemoteBox() {
   if (!HTTPS) { $("rmBox").innerHTML = `<p class="muted">https 주소(예: GitHub Pages)로 열면 여기에 휴대폰 리모컨 QR과 비밀번호가 나타납니다.</p>`; return; }
   $("rmBox").innerHTML = `<p class="muted">선생님 휴대폰으로만 찍으세요. 화면 이동, 기록 경기 시작·종료, 함성 경마 출발을 휴대폰으로 할 수 있습니다.</p>
-    <div class="rq"><div class="qb" id="rmQR"></div><div><span class="flb">리모컨 비밀번호(PIN)</span><div class="pin">${NET.pin}</div><div class="bar-acts"><button class="btn lt sm" id="rmPin">PIN 바꾸기</button></div></div></div>`;
+    <div class="rq"><div class="qb" id="rmQR"></div><div><span class="flb">리모컨 비밀번호</span><p class="muted">휴대폰에서 QR을 찍은 뒤 <b>관리자 비밀번호</b>를 입력하면 연결됩니다. 한 번 입력하면 그 휴대폰에 기억됩니다.</p></div></div>`;
   qr($("rmQR"), remoteURL(), 300);
-  $("rmPin").onclick = () => confirmBox("PIN을 바꿀까요?", "연결된 리모컨은 끊기고, 새 QR로 다시 연결해야 합니다.", "바꾸기", () => { NET.pin = String(1000 + Math.floor(Math.random() * 9000)); NET.remotes.forEach(cn => { try { cn.close(); } catch (e) {} }); NET.remotes.clear(); startNet(); renderRemoteBox(); });
 }
 $("qrTgl").onclick = showConnect; $("lvConn").onclick = showConnect;
-addEventListener("deckchange", () => { pushAll(); if (window.__deck.cur() === "live") renderLive(); if (window.__deck.cur() === "summary") renderSummary(); });
+let tqCode = "";
+function renderTabQR(force) {
+  if (!HTTPS) { $("tqBox").innerHTML = `<div class="nt">태블릿 QR은 이 운영판을 <b>https://</b> 주소(GitHub Pages)로 열었을 때만 나타납니다.</div>`; return; }
+  if (!force && tqCode === NET.code && $("tq1")) { paintConn(); return; }
+  tqCode = NET.code;
+  $("tqBox").innerHTML = `<div class="qrs">${CLS.map(c => `<div class="qcard" style="--c:${COL(c)}"><h4>${c}반</h4><div class="qb" id="tq${c}"></div><div class="qs" id="ts${c}"></div></div>`).join("")}</div>`;
+  CLS.forEach(c => qr($("tq" + c), tabletURL(c), 300)); paintConn();
+}
+addEventListener("deckchange", () => { if (window.__deck.cur() === "tabqr") renderTabQR(); pushAll(); if (window.__deck.cur() === "live") renderLive(); if (window.__deck.cur() === "summary") renderSummary(); });
 
 /* ---------- 전체 갱신 ---------- */
-function renderAll() { $("cvTitle").textContent = S.title; renderFlow(); renderBoard(); renderRec(); renderRoster(); renderPrep(); renderSummary(); renderLive(); }
-renderAll(); renderSetup(); tmPaint(); renderRemoteBox(); startNet();
+/* ---------- 시상식 ---------- */
+const AW = { open: new Set(), snd: true, busy: false };
+let awCtx = null;
+function drumroll(sec) {
+  try {
+    awCtx = awCtx || new (window.AudioContext || window.webkitAudioContext)(); const a = awCtx; if (a.state === "suspended") a.resume();
+    const t0 = a.currentTime + .05, n = Math.floor(a.sampleRate * .12), buf = a.createBuffer(1, n, a.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3);
+    const out = a.createGain(); out.gain.value = .9; out.connect(a.destination);
+    const hit = (t, v, f) => { const s = a.createBufferSource(); s.buffer = buf; const bp = a.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = f || 900; bp.Q.value = .8;
+      const g = a.createGain(); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + .11); s.connect(bp); bp.connect(g); g.connect(out); s.start(t); s.stop(t + .13);
+      const o = a.createOscillator(), og = a.createGain(); o.type = "sine"; o.frequency.setValueAtTime(190, t); o.frequency.exponentialRampToValueAtTime(90, t + .1);
+      og.gain.setValueAtTime(v * .5, t); og.gain.exponentialRampToValueAtTime(.001, t + .12); o.connect(og); og.connect(out); o.start(t); o.stop(t + .14); };
+    let t = 0;
+    while (t < sec) { const k = t / sec; hit(t0 + t, .25 + .55 * k, 700 + 500 * k); t += .075 - .03 * k; }
+    const te = t0 + sec + .05; hit(te, 1.2, 250);
+    const cs = a.createBufferSource(), cn = Math.floor(a.sampleRate * 1.6), cb = a.createBuffer(1, cn, a.sampleRate), cd = cb.getChannelData(0);
+    for (let i = 0; i < cn; i++) cd[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / cn, 2);
+    cs.buffer = cb; const hp = a.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 5000; const cg = a.createGain(); cg.gain.value = .45;
+    cs.connect(hp); hp.connect(cg); cg.connect(out); cs.start(te);
+  } catch (e) {}
+}
+function awOrder() {
+  const t = totals(), order = CLS.slice().sort((a, b) => t[b] - t[a] || a - b), rk = {};
+  order.forEach((c, i) => { rk[c] = i > 0 && t[c] === t[order[i - 1]] ? rk[order[i - 1]] : i + 1; });
+  return order.map((c, i) => ({ pos: i, c, k: rk[c], p: t[c] }));
+}
+function awCard(x, cls) {
+  const open = AW.open.has(x.pos), medal = ["🥇", "🥈", "🥉"][x.k - 1] || "";
+  return `<div class="awc ${cls}${open ? " open" : ""}" data-pos="${x.pos}" style="--c:${COL(x.c)}" role="button" tabindex="0" aria-label="${x.k}위 공개">
+    ${open ? `${medal ? `<span class="medal">${medal}</span>` : ""}<span class="rk">${x.k}위</span><span class="who">${x.c}반</span><span class="pt">${fmtP(x.p)}점</span>`
+           : `<span class="rk">${x.k}위</span><span class="q">?</span><span class="pt">눌러서 공개</span>`}</div>`;
+}
+function renderAward() {
+  if (!$("awTop")) return;
+  const L = awOrder(), doneN = SCORED().filter(hasResult).length;
+  $("awInfo").textContent = doneN ? `점수가 들어간 종목 ${doneN} / ${SCORED().length}개 기준` : "아직 들어간 점수가 없어요. 기록을 입력하면 여기에 반영됩니다.";
+  const top = [L[1], L[0], L[2]].filter(Boolean);
+  $("awTop").innerHTML = top.map(x => awCard(x, "t" + (x.pos + 1))).join("");
+  $("awRest").innerHTML = L.slice(3).reverse().map(x => awCard(x, "")).join("");
+  $("award").querySelectorAll(".awc:not(.open)").forEach(el => { el.onclick = () => awReveal(+el.dataset.pos, el); el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.click(); } }; });
+}
+function awReveal(pos, el) {
+  if (AW.busy || AW.open.has(pos)) return;
+  const sec = pos === 0 ? 3.4 : pos < 3 ? 2.6 : 1.8;
+  if (!AW.snd) { AW.open.add(pos); renderAward(); return; }
+  AW.busy = true; el.classList.add("roll"); el.querySelector(".pt").textContent = "두구두구두구…"; drumroll(sec);
+  setTimeout(() => { AW.busy = false; AW.open.add(pos); renderAward(); }, sec * 1000 + 80);
+}
+$("awHide").onclick = () => { AW.open.clear(); renderAward(); };
+addEventListener("deckchange", () => { if (window.__deck && window.__deck.cur() === "award") renderAward(); });
+$("awSnd").onclick = () => { AW.snd = !AW.snd; $("awSnd").textContent = "북소리: " + (AW.snd ? "켬" : "끔"); };
+
+function renderAll() { $("cvTitle").textContent = S.title; { const sc = SCORED(); $("cvCount").textContent = `1반~10반 · 1부 반별 종목 ${sc.filter(e => e.part !== "2").length}개 · 2부 팀별 종목 ${sc.filter(e => e.part === "2").length}개`; } renderAward(); renderHowto(); renderGear(); renderFlow(); renderBoard(); renderRec(); renderRoster(); renderPrep(); renderSummary(); renderLive(); }
+renderAll(); renderSetup(); tmPaint(); renderRemoteBox(); startNet(); renderTabQR(true);
 $("saved").textContent = "자동 저장 켜짐";
 window.addEventListener("storage", e => { if (e.key === KEY) { try { S = normalize(JSON.parse(e.newValue)); renderAll(); } catch (x) {} } });
 }
@@ -1707,9 +2243,9 @@ $("menu").innerHTML = slides.map((s,i) => `<button data-i="${i}">${s.dataset.tit
 $("menu").querySelectorAll("button").forEach(b => b.onclick = () => goto(+b.dataset.i));
 function goto(i, instant) {
   i = Math.max(0, Math.min(slides.length - 1, i));
-  if (i === si || busy) return;
+  if (i === si) return;
+  if (window.__adm && window.__adm.need(slides[i].id)) { const k = i; window.__adm.ask(() => goto(k)); if (si < 0) i = 0; else return; }
   const prev = slides[si], next = slides[i], fwd = i > si;
-  busy = !instant;
   slides.forEach(s => s.classList.remove("active","leaving","in-next","in-prev","out-next","out-prev"));
   if (prev && !instant) {
     prev.classList.add("leaving", fwd ? "out-next" : "out-prev");
@@ -1718,7 +2254,7 @@ function goto(i, instant) {
     $("wn").innerHTML = [...lbl].map((c, k) => `<span style="--i:${k}">${c}</span>`).join("");
     $("wt").textContent = next.dataset.title;
     const w = $("wipe"); w.classList.remove("go"); void w.offsetWidth; w.classList.add("go");
-    setTimeout(() => { prev.classList.remove("leaving","out-next","out-prev"); busy = false; }, 1500);
+    clearTimeout(window.__leaveT); window.__leaveT = setTimeout(() => { prev.classList.remove("leaving","out-next","out-prev"); }, 700);
   }
   next.scrollTop = 0;
   void next.offsetWidth;
@@ -1732,6 +2268,9 @@ function goto(i, instant) {
   dispatchEvent(new CustomEvent("deckchange"));
 }
 window.__deck = { slides, idx: () => si, go: k => goto(k), goId: id => goto(slides.findIndex(s => s.id === id)), cur: () => slides[si] && slides[si].id };
+window.__adm && window.__adm.paint();
+$("admBtn").onclick = () => window.__adm.toggle();
+
 document.querySelectorAll("[data-goto]").forEach(b => b.onclick = () => goto(slides.findIndex(s => s.id === b.dataset.goto)));
 $("prevS").onclick = () => goto(si - 1); $("nextS").onclick = () => goto(si + 1);
 const typing = e => { const tag = (e.target.tagName || "").toLowerCase(); return tag === "input" || tag === "textarea" || tag === "select" || document.getElementById("ov").classList.contains("show"); };
@@ -1761,16 +2300,46 @@ addEventListener("hashchange", () => { const k = slides.findIndex(s => s.id === 
 const $ = id => document.getElementById(id);
 const box = $("mu");
 if (box && !window.__REMOTE) {
-  const SRC = "bgm.mp3";
-  const au = new Audio(); au.preload = "auto"; au.loop = true;
-  let ready = null, want = false;
+  const DEF = { name: "기본 배경음악", src: "bgm.mp3" };
+  const au = new Audio(); au.preload = "auto";
+  let want = false, loopAll = true, list = [], idx = 0, defReady = null;
   const fmt = s => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
   const msg = t => { $("muMsg").textContent = t || ""; };
-  /* 음원을 미리 받아 두어 ON을 누르면 바로 재생 */
-  const load = () => ready || (ready = fetch(SRC).then(r => { if (!r.ok) throw 0; return r.blob(); })
-    .then(b => { au.src = URL.createObjectURL(b); })
-    .catch(() => { au.src = SRC; }));
-  load();
+  /* 내 음악 목록: 이 브라우저(IndexedDB)에 저장 */
+  const DB = () => new Promise((ok, no) => { const r = indexedDB.open("sportsday-music", 1); r.onupgradeneeded = () => r.result.createObjectStore("t", { keyPath: "id" }); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+  const tx = async (mode, fn) => { const db = await DB(); return new Promise((ok, no) => { const t = db.transaction("t", mode), st = t.objectStore("t"), out = fn(st); t.oncomplete = () => ok(out && out.result); t.onerror = () => no(t.error); }); };
+  const urls = new Map();
+  const tracks = () => list.length ? list : [DEF];
+  const cur = () => tracks()[Math.min(idx, tracks().length - 1)];
+  const srcOf = t => t.blob ? (urls.get(t.id) || (urls.set(t.id, URL.createObjectURL(t.blob)), urls.get(t.id))) : t.src;
+  async function loadList() { try { const all = await tx("readonly", st => st.getAll()); list = (all || []).sort((a, b) => a.ord - b.ord); } catch (e) { list = []; } if (idx >= tracks().length) idx = 0; renderList(); }
+  const load = () => { const t = cur(); if (t === DEF) { defReady = defReady || fetch(DEF.src).then(r => { if (!r.ok) throw 0; return r.blob(); }).then(b => URL.createObjectURL(b)).catch(() => DEF.src); return defReady.then(u => { if (au.dataset.k !== "def") { au.src = u; au.dataset.k = "def"; } }); }
+    if (au.dataset.k !== t.id) { au.src = srcOf(t); au.dataset.k = t.id; } return Promise.resolve(); };
+  function renderList() {
+    const T = tracks(), t = cur();
+    $("muName").textContent = t.name.replace(/\.[a-z0-9]{2,4}$/i, "");
+    $("muSub").textContent = list.length ? `${Math.min(idx, T.length - 1) + 1} / ${T.length}곡 · M 키로 켜고 끄기` : "M 키로 켜고 끄기 · 아래에서 노래를 추가하세요";
+    $("muList").innerHTML = list.map((x, i) => `<div class="mu-it${i === idx ? " on" : ""}" data-i="${i}"><span class="k">${i + 1}</span><span class="n">${x.name.replace(/[<>&]/g, "")}</span><button class="x" data-x="${x.id}" title="목록에서 빼기">✕</button></div>`).join("");
+    $("muList").querySelectorAll(".mu-it").forEach(el => el.onclick = e => { if (e.target.closest("[data-x]")) return; go(+el.dataset.i, true); });
+    $("muList").querySelectorAll("[data-x]").forEach(b => b.onclick = async e => { e.stopPropagation(); const id = b.dataset.x, wasCur = cur().id === id;
+      await tx("readwrite", st => st.delete(id)); if (urls.has(id)) { URL.revokeObjectURL(urls.get(id)); urls.delete(id); }
+      const playing = !au.paused; await loadList(); if (wasCur) { au.removeAttribute("src"); au.dataset.k = ""; if (playing) play(); } });
+    $("muNext").disabled = $("muPrev").disabled = T.length < 2;
+  }
+  async function go(i, autoplay) { const T = tracks(); idx = (i + T.length) % T.length; renderList(); await load(); if (autoplay || want) play(); }
+  $("muFile").addEventListener("change", async () => {
+    const fs = [...$("muFile").files].filter(f => /^audio\//.test(f.type) || /\.(mp3|m4a|wav|ogg|aac)$/i.test(f.name)); $("muFile").value = "";
+    if (!fs.length) return; msg("");
+    let ord = list.reduce((m, x) => Math.max(m, x.ord), 0);
+    try { await tx("readwrite", st => { fs.forEach(f => st.put({ id: "t" + Date.now() + Math.random().toString(36).slice(2, 7), name: f.name, ord: ++ord, blob: f })); }); }
+    catch (e) { msg("파일을 저장하지 못했어요. 용량이 너무 크면 몇 곡씩 나눠 넣어 주세요."); }
+    const first = !list.length; await loadList(); if (first) { idx = 0; au.dataset.k = ""; renderList(); if (want) { await load(); play(); } }
+  });
+  $("muClr").addEventListener("click", e => { e.stopPropagation(); if (!list.length) return; if (!confirm("넣어 둔 노래를 모두 목록에서 뺄까요?")) return;
+    tx("readwrite", st => st.clear()).then(() => { urls.forEach(u => URL.revokeObjectURL(u)); urls.clear(); const p = !au.paused; au.pause(); au.dataset.k = ""; idx = 0; loadList().then(() => p && play()); }); });
+  $("muPrev").addEventListener("click", e => { e.stopPropagation(); go(idx - 1, !au.paused); });
+  $("muNext").addEventListener("click", e => { e.stopPropagation(); go(idx + 1, !au.paused); });
+  loadList().then(() => load());
   /* 음량 (이 브라우저에 기억) */
   let vol = 40; try { const v = +localStorage.getItem("mu-vol"); if (v >= 0 && v <= 100 && localStorage.getItem("mu-vol") !== null) vol = v; } catch (e) {}
   const setVol = v => { vol = v; au.volume = v / 100; $("muVol").value = v; $("muVolN").textContent = v + "%"; try { localStorage.setItem("mu-vol", v); } catch (e) {} };
@@ -1791,7 +2360,7 @@ if (box && !window.__REMOTE) {
   const toggle = () => (au.paused ? play() : stop());
   $("muBtn").addEventListener("click", e => { e.stopPropagation(); toggle(); });
   $("muRe").addEventListener("click", e => { e.stopPropagation(); au.currentTime = 0; if (au.paused) play(); });
-  $("muLoop").addEventListener("click", e => { e.stopPropagation(); au.loop = !au.loop; e.currentTarget.classList.toggle("on", au.loop); e.currentTarget.setAttribute("aria-pressed", au.loop); });
+  $("muLoop").addEventListener("click", e => { e.stopPropagation(); loopAll = !loopAll; e.currentTarget.classList.toggle("on", loopAll); e.currentTarget.setAttribute("aria-pressed", loopAll); });
   $("muPg").addEventListener("click", e => { const r = e.currentTarget.getBoundingClientRect(); if (au.duration) au.currentTime = (e.clientX - r.left) / r.width * au.duration; });
   /* 패널 열기·닫기 */
   const setOpen = v => { box.classList.toggle("open", v); $("muMore").setAttribute("aria-expanded", v); };
@@ -1806,7 +2375,7 @@ if (box && !window.__REMOTE) {
   au.addEventListener("timeupdate", () => { $("muCur").textContent = fmt(au.currentTime); if (au.duration) $("muBar").style.width = (au.currentTime / au.duration * 100) + "%"; });
   au.addEventListener("loadedmetadata", () => { $("muDur").textContent = fmt(au.duration); });
   au.addEventListener("play", paint);
-  au.addEventListener("ended", () => { want = false; paint(); });
+  au.addEventListener("ended", () => { const T = tracks(); if (T.length > 1 && (loopAll || idx < T.length - 1)) go(idx + 1, true); else if (loopAll) { au.currentTime = 0; au.play().catch(() => {}); } else { want = false; paint(); } });
   /* 슬라이드 속 영상·음악이 재생되거나 다른 재생 요청이 와도 배경음악은 계속 흐르게 함 */
   au.addEventListener("pause", () => { if (want && !au.ended) setTimeout(() => { if (want && au.paused) au.play().catch(() => {}); }, 120); paint(); });
   document.addEventListener("visibilitychange", () => { if (!document.hidden && want && au.paused) au.play().catch(() => {}); });
