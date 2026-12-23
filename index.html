@@ -485,6 +485,7 @@ body.screen .scr-exit { display: inline-flex; }
 @media (max-width: 520px) { .laps { grid-template-columns: repeat(2, minmax(0,1fr)); } }
 
 /* 명단 */
+.ro-st { font-size: 16px; font-weight: 700; color: var(--sub); } .ro-st.ok { color: #177C6F; } .ro-st.bad { color: #C0402A; }
 .rost { width: 100%; border-collapse: separate; border-spacing: 0; background: #fff; border: 1px solid var(--line); border-radius: 18px; }
 .rost th { position: sticky; top: 0; background: var(--ink); color: #fff; font-size: 13.5px; font-weight: 700; padding: 8px 4px; text-align: center; line-height: 1.25; z-index: 1; }
 .rost th:first-child { border-top-left-radius: 17px; } .rost th:last-child { border-top-right-radius: 17px; }
@@ -680,26 +681,7 @@ body.screen .lvt .t { font-size: clamp(30px, 5.6vh, 70px); }
 .adm.on { background: rgba(63,193,174,.22) !important; color: #7FE3D3 !important; }
 .pwin { font-size: 34px; text-align: center; letter-spacing: .4em; margin-top: 14px; }
 .pwerr { color: var(--coral); font-weight: 700; min-height: 1.6em; margin-top: 6px; }
-/* 태블릿: 명단 작성 */
 .pl .robtn { position: relative; background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.25); }
-.rop { position: fixed; inset: 0; z-index: 95; background: var(--paper); color: var(--ink); display: flex; flex-direction: column; }
-.rop .rh { background: var(--ink); color: #fff; padding: 12px 16px; display: flex; align-items: center; gap: 10px; }
-.rop .rh b { font-size: 20px; font-weight: 900; flex: 1; }
-.rop .rh span { font-size: 13px; color: #B9BCC9; }
-.rop .rb { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; padding: 10px 10px 80px; }
-.rop table { border-collapse: separate; border-spacing: 0; background: #fff; border: 1px solid var(--line); border-radius: 14px; font-size: 15px; }
-.rop th { position: sticky; top: 0; background: var(--ink); color: #fff; font-size: 13px; padding: 6px 6px; white-space: nowrap; z-index: 1; }
-.rop th small { display: block; font-weight: 500; opacity: .75; }
-.rop td { border-top: 1px solid var(--line); padding: 4px 6px; text-align: center; }
-.rop td.no { font-weight: 900; color: var(--c); }
-.rop td .inp { min-height: 40px; width: 120px; font-size: 16px; padding: 0 8px; }
-.rop input[type=checkbox] { width: 24px; height: 24px; }
-.rop tfoot td { font-size: 13px; font-weight: 700; background: var(--paper); }
-.rop tr > :nth-child(1) { position: sticky; left: 0; width: 42px; min-width: 42px; background: #fff; z-index: 1; }
-.rop tr > :nth-child(2) { position: sticky; left: 42px; background: #fff; z-index: 1; box-shadow: 2px 0 0 var(--line); }
-.rop thead tr > :nth-child(1), .rop thead tr > :nth-child(2) { background: var(--ink); z-index: 2; }
-.rop tfoot tr > :nth-child(1) { position: static; }
-.rop .msg2 { margin: 6px 4px 10px; font-size: 14px; color: var(--sub); }
 /* 본 화면: 리모컨 커서 */
 .rptr { position: fixed; left: 0; top: 0; z-index: 9999; width: 34px; height: 34px; pointer-events: none; opacity: 0; transition: opacity .35s; will-change: transform; }
 .rptr.on { opacity: 1; }
@@ -901,9 +883,14 @@ body.screen .lvt .t { font-size: clamp(30px, 5.6vh, 70px); }
   <div class="wrap">
     <div class="kicker"><span class="no">05</span>ROSTER &amp; HELPERS</div>
     <h2 class="st">반별 <em>명단 작성</em></h2>
-    <p class="lead"><b>학급 태블릿</b>에서 자기 반 QR을 찍고 <b>우리 반 명단 작성</b>을 눌러도 이 표에 바로 들어옵니다(이 화면이 켜져 있을 때). 이름을 적고 학생이 나갈 종목과 도우미를 체크하세요. 아래 줄에 종목별 출전 인원이 바로 집계됩니다. <b style="color:var(--coral)">빨간 이름칸</b>은 아무 종목에도 체크되지 않은 학생입니다.</p>
+    <p class="lead">우리 반을 고르고 이름을 적은 뒤, 나갈 종목과 도우미를 체크하세요. <b>누구나 어느 기기에서든</b> 고칠 수 있고, 적은 내용은 모든 기기에 똑같이 나타납니다. 아래 줄에 종목별 출전 인원이 바로 집계됩니다. <b style="color:var(--coral)">빨간 이름칸</b>은 아무 종목에도 체크되지 않은 학생입니다.</p>
     <div class="chips" id="clsChips"></div>
+    <div class="nt mt" id="roOld" hidden></div>
     <div class="bar-acts">
+      <button class="btn teal sm" id="roSave">저장</button><span class="ro-st" id="roSt" role="status"></span>
+    </div>
+    <div class="bar-acts">
+      <button class="btn lt sm" id="roBack" hidden>← 태블릿 대기 화면으로</button>
       <button class="btn lt sm" id="pasteTgl">이름 한꺼번에 붙여넣기</button>
       <button class="btn lt sm" id="allCheck">‘반 전체’ 종목 모두 체크</button>
       <span class="muted" id="roSum"></span>
@@ -1088,7 +1075,7 @@ body.screen .lvt .t { font-size: clamp(30px, 5.6vh, 70px); }
       </div>
       <div class="box">
         <div class="h4"><span class="dot" style="background:var(--indigo)"></span>백업 · 불러오기</div>
-        <p class="muted">기록은 이 브라우저에 자동 저장됩니다. 다른 컴퓨터로 옮기거나 혹시 모를 상황에 대비해 파일로도 저장해 두세요.</p>
+        <p class="muted">기록은 이 브라우저에 자동 저장되고, 반별 명단은 모든 기기가 함께 쓰는 공용 저장소에 저장됩니다. 다른 컴퓨터로 옮기거나 혹시 모를 상황에 대비해 파일로도 저장해 두세요.</p>
         <div class="bar-acts">
           <button class="btn indigo" id="exp">JSON 파일로 저장</button>
           <label class="btn lt" for="impF">JSON 불러오기</label><input type="file" id="impF" accept=".json,application/json" hidden>
@@ -1096,8 +1083,8 @@ body.screen .lvt .t { font-size: clamp(30px, 5.6vh, 70px); }
         <div class="h4 mt"><span class="dot" style="background:var(--teal)"></span>휴대폰 리모컨</div>
         <div id="rmBox"></div>
         <div class="h4 mt"><span class="dot" style="background:var(--coral)"></span>전체 초기화</div>
-        <p class="muted">모든 기록·명단·체크리스트를 처음 상태로 되돌립니다.</p>
-        <div class="bar-acts"><button class="btn coral" id="wipeAll">전체 초기화…</button></div>
+        <p class="muted">이 기기의 기록·설정·체크리스트를 처음 상태로 되돌립니다. 공용 명단은 지워지지 않습니다. 대회가 끝나면 명단도 지워 주세요.</p>
+        <div class="bar-acts"><button class="btn coral" id="wipeAll">전체 초기화…</button><button class="btn lt" id="wipeRo">공용 명단 모두 지우기…</button></div>
       </div>
     </div>
     <div class="h4 mt" style="margin-top:30px"><span class="dot"></span>종목 설정 <span class="muted" style="font-weight:500">채점 방식 · 배점 배수 · 참가 인원 · 준비반 · 팀 구성</span></div>
@@ -1120,6 +1107,8 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
 const CLS = [1,2,3,4,5,6,7,8,9,10];
 const COL = c => `var(--c${c})`;
 const KEY = "sportsday-v1";
+/* 공용 명단 저장소(Firebase Realtime Database) 주소. 비워 두면 명단이 이 브라우저에만 저장됨 */
+const RO_DB = "";
 const qs = new URLSearchParams(location.search);
 const TABLET = !!(qs.get("host") && qs.get("c"));
 const REMOTE = !!(qs.get("host") && qs.get("rc"));
@@ -1197,32 +1186,9 @@ if (TABLET) {
       $("pMsg").textContent = { lobby: mic ? "준비! 출발을 기다리세요" : "함성 경마 · 마이크를 켜 주세요", countdown: "곧 출발합니다…", race: "지금 크게 외쳐요!", done: st.rank ? st.rank + "등!" : "경주 끝" }[st.ph] || "함성 경마";
     } else $("pMsg").textContent = mic ? "마이크 켜짐 · 선생님 신호를 기다려요" : "대기 중 · 선생님 신호를 기다려요";
   }
-  /* --- 우리 반 명단 작성 (본 화면으로 바로 전송) --- */
-  let rop = null, roD = null;
-  const roStat = () => { if (!rop || !roD) return; const ft = rop.querySelector("tfoot tr"); if (!ft) return;
-    ft.innerHTML = `<td colspan="2">출전 인원</td>${roD.evs.map(e => { const n = roD.list.filter(x => x.e[e.id]).length; return `<td>${n}/${e.need || roD.list.filter(x => x.n.trim()).length}</td>`; }).join("")}<td>${roD.list.filter(x => x.h).length}</td>`;
-    rop.querySelector(".rh span").textContent = `${roD.list.filter(x => x.n.trim()).length}명 · 자동 저장`; };
-  function roPaint() {
-    if (!rop) return;
-    if (!roD) { rop.querySelector(".rb").innerHTML = `<p class="msg2">본 화면에서 명단을 불러오는 중… (본 화면이 켜져 있어야 합니다)</p>`; return; }
-    rop.querySelector(".rb").innerHTML = `<p class="msg2">이름을 적고 나갈 종목과 도우미에 체크하세요. 적는 즉시 본 화면에 저장됩니다.</p>
-      <table><thead><tr><th>번호</th><th>이름</th>${roD.evs.map(e => `<th>${esc(e.s)}<small>${e.need ? e.need + "명" : "전원"}</small></th>`).join("")}<th>도우미</th></tr></thead>
-      <tbody>${roD.list.map((x, i) => `<tr><td class="no">${i + 1}</td><td><input class="inp" data-n="${i}" value="${esc(x.n)}" aria-label="${i + 1}번 이름"></td>${roD.evs.map(e => `<td><input type="checkbox" data-i="${i}" data-e="${e.id}" ${x.e[e.id] ? "checked" : ""} aria-label="${i + 1}번 ${esc(e.s)}"></td>`).join("")}<td><input type="checkbox" data-h="${i}" ${x.h ? "checked" : ""} aria-label="${i + 1}번 도우미"></td></tr>`).join("")}</tbody><tfoot><tr></tr></tfoot></table>`;
-    const tm = {};
-    rop.querySelectorAll("[data-n]").forEach(inp => inp.addEventListener("input", () => { const i = +inp.dataset.n; roD.list[i].n = inp.value; clearTimeout(tm[i]); tm[i] = setTimeout(() => cli.send({ t: "ro-set", c, i, n: inp.value }), 350); roStat(); }));
-    rop.querySelectorAll("[data-e]").forEach(b => b.onchange = () => { const i = +b.dataset.i; if (b.checked) roD.list[i].e[b.dataset.e] = true; else delete roD.list[i].e[b.dataset.e]; cli.send({ t: "ro-set", c, i, e: b.dataset.e, v: b.checked }); roStat(); });
-    rop.querySelectorAll("[data-h]").forEach(b => b.onchange = () => { const i = +b.dataset.h; roD.list[i].h = b.checked; cli.send({ t: "ro-set", c, i, h: b.checked }); roStat(); });
-    roStat();
-  }
-  $("pRo").onclick = () => {
-    rop = document.createElement("div"); rop.className = "rop"; rop.style.setProperty("--c", COL(c));
-    rop.innerHTML = `<div class="rh"><b>${c}반 명단 작성</b><span></span><button class="btn sm" id="roX">닫기</button></div><div class="rb"></div>`;
-    document.body.appendChild(rop); roD = null; roPaint(); cli.send({ t: "ro-get", c });
-    $("roX").onclick = () => { rop.remove(); rop = null; };
-  };
+  /* --- 우리 반 명단 작성: 공용 명단 화면으로 이동 --- */
+  $("pRo").onclick = () => { location.href = `${location.origin}${location.pathname}?cls=${c}&from=tablet#roster`; };
   const cli = makeClient(hostId, { t: "hello", role: "tablet", c }, d => {
-    if (d && d.t === "ro") { if (rop && !roD) { roD = d; roPaint(); } return; }
-    if (d && d.t === "ro-err") { if (rop) rop.querySelector(".rh span").textContent = d.m || "저장하지 못했어요"; return; }
     if (!d || d.t !== "st") return;
     const prevArr = st.arr;
     st = d;
@@ -1491,6 +1457,7 @@ function save(msg) {
   svT = setTimeout(() => {
     try { localStorage.setItem(KEY, JSON.stringify(S)); $("saved").textContent = "저장됨 " + hhmmss(); if (msg) toast(msg + " · 저장됨"); }
     catch (e) { toast("저장하지 못했어요. JSON 파일로 백업해 두세요."); }
+    roPush();
   }, 250);
 }
 
@@ -1665,6 +1632,7 @@ function renderLaps() {
 
 /* ---------- 3. 명단 ---------- */
 let curCls = 1;
+try { const k = +(qs.get("cls") || localStorage.getItem("sportsday-cls")); if (CLS.includes(k)) curCls = k; } catch (e) {}
 const needOf = (e, c) => e.need ? +e.need : S.ro[c].filter(s => s.n.trim()).length;
 function rosterStats() {
   const ev = SCORED(), ro = S.ro[curCls];
@@ -1680,17 +1648,17 @@ function rosterStats() {
 function renderRoster() {
   const ev = SCORED(), ro = S.ro[curCls];
   $("clsChips").innerHTML = CLS.map(c => `<button class="chip${c === curCls ? " on" : ""}" data-cls="${c}" style="--c:${COL(c)}"><span class="sw"></span>${c}반 <small style="font-weight:500">${S.ro[c].filter(s => s.n.trim()).length}명</small></button>`).join("");
-  $("clsChips").querySelectorAll("[data-cls]").forEach(b => b.onclick = () => { curCls = +b.dataset.cls; renderRoster(); });
+  $("clsChips").querySelectorAll("[data-cls]").forEach(b => b.onclick = () => { curCls = +b.dataset.cls; try { localStorage.setItem("sportsday-cls", curCls); } catch (e) {} renderRoster(); });
   const cnt = e => ro.filter(s => s.e[e.id]).length;
   const stat = e => { const n = cnt(e), need = needOf(e, curCls); return n === need ? "ok" : n > need ? "over" : "under"; };
   $("rostTb").innerHTML = `<thead><tr><th>번호</th><th>이름</th>${ev.map(e => `<th title="${esc(e.name)}">${esc(e.short || e.name)}<br><small style="font-weight:500;opacity:.75">${e.need ? e.need + "명" : "전원"}</small></th>`).join("")}<th>도우미</th><th>종목 수</th></tr></thead>
-  <tbody>${ro.map((s, i) => { const k = ev.filter(e => s.e[e.id]).length, miss = s.n.trim() && k === 0 && !s.h; return `<tr class="${miss ? "miss" : ""}"><td class="no">${i + 1}</td><td class="nmc"><input class="inp" data-nm="${i}" value="${esc(s.n)}" aria-label="${i + 1}번 이름"></td>${ev.map(e => `<td><input type="checkbox" data-st="${i}" data-e="${e.id}" ${s.e[e.id] ? "checked" : ""} aria-label="${i + 1}번 ${esc(e.short || e.name)}"></td>`).join("")}<td><input type="checkbox" data-hp="${i}" ${s.h ? "checked" : ""} aria-label="${i + 1}번 도우미"></td><td>${k || ""}</td></tr>`; }).join("")}</tbody>
+  <tbody>${ro.map((s, i) => { const k = ev.filter(e => s.e[e.id]).length, miss = s.n.trim() && k === 0 && !s.h; return `<tr class="${miss ? "miss" : ""}"><td class="no">${i + 1}</td><td class="nmc"><input class="inp" data-nm="${i}" maxlength="20" value="${esc(s.n)}" aria-label="${i + 1}번 이름"></td>${ev.map(e => `<td><input type="checkbox" data-st="${i}" data-e="${e.id}" ${s.e[e.id] ? "checked" : ""} aria-label="${i + 1}번 ${esc(e.short || e.name)}"></td>`).join("")}<td><input type="checkbox" data-hp="${i}" ${s.h ? "checked" : ""} aria-label="${i + 1}번 도우미"></td><td>${k || ""}</td></tr>`; }).join("")}</tbody>
   <tfoot><tr><td colspan="2">출전 인원</td>${ev.map(e => { const st = stat(e); return `<td class="st-${st}">${cnt(e)}/${needOf(e, curCls)}</td>`; }).join("")}<td>${ro.filter(s => s.h).length}</td><td></td></tr></tfoot>`;
   const tb = $("rostTb");
-  tb.querySelectorAll("[data-nm]").forEach(i => { i.addEventListener("input", () => { ro[+i.dataset.nm].n = i.value; save(); }); i.addEventListener("change", () => { save(`${curCls}반 명단`); rosterStats(); }); });
+  tb.querySelectorAll("[data-nm]").forEach(i => { i.addEventListener("input", () => { ro[+i.dataset.nm].n = i.value; save(); }); i.addEventListener("change", () => { save(); rosterStats(); }); i.addEventListener("blur", () => { i.value = ro[+i.dataset.nm].n; }); });
   tb.querySelectorAll("[data-st]").forEach(b => b.onchange = () => { const s = ro[+b.dataset.st]; if (b.checked) s.e[b.dataset.e] = true; else delete s.e[b.dataset.e]; save(); rosterStats(); });
   tb.querySelectorAll("[data-hp]").forEach(b => b.onchange = () => { ro[+b.dataset.hp].h = b.checked; save(); rosterStats(); });
-  rosterStats();
+  rosterStats(); roOldPaint();
 }
 $("pasteTgl").onclick = () => { $("pasteBox").hidden = !$("pasteBox").hidden; };
 $("pasteGo").onclick = () => {
@@ -1702,18 +1670,130 @@ $("pasteGo").onclick = () => {
     let no = i + 1, nm = l;
     if (parts.length >= 2 && /^\d+$/.test(parts[0])) { no = +parts[0]; nm = parts[1]; }
     else { const m = l.match(/^(\d+)[.\s)]+(.+)$/); if (m) { no = +m[1]; nm = m[2].trim(); } }
-    if (no >= 1 && no <= 30 && nm) { S.ro[curCls][no - 1].n = nm; k++; }
+    if (no >= 1 && no <= 30 && nm) { S.ro[curCls][no - 1].n = nm.slice(0, 20); k++; }
   });
-  save(`${curCls}반 명단 ${k}명`); $("pasteTx").value = ""; $("pasteBox").hidden = true; renderRoster();
+  save(); toast(`${curCls}반 ${k}명을 넣었어요`); $("pasteTx").value = ""; $("pasteBox").hidden = true; renderRoster();
 };
 $("allCheck").onclick = () => {
   const all = SCORED().filter(e => !e.need && e.mode !== "team");
   S.ro[curCls].forEach(s => { if (s.n.trim()) all.forEach(e => s.e[e.id] = true); });
-  save(`${curCls}반 전체 종목 체크`); renderRoster();
+  save(); toast(`${curCls}반 전체 종목을 체크했어요`); renderRoster();
 };
 
-let roRT = 0;
-function roRemote(c) { clearTimeout(roRT); roRT = setTimeout(() => { if (window.__deck && window.__deck.cur() === "roster" && curCls === c && !(document.activeElement && $("rostTb").contains(document.activeElement))) renderRoster(); else rosterStats(); }, 300); }
+/* ---------- 공용 명단: 모든 기기가 같은 명단을 보고 고침 ----------
+   칸 하나가 저장 단위(예: c3/s0/n = 3반 1번 이름). roBase는 서버에 있다고 아는 값이고,
+   S.ro와 roBase가 다른 칸만 보낸다. 그래서 여럿이 동시에 다른 칸을 고쳐도 서로 덮어쓰지 않는다. */
+const RO_PEND = "sportsday-ro-pend", RO_OLD = "sportsday-ro-old";
+const roKeyOk = k => /^c([1-9]|10)\/s([12]?\d)\/(n|h|e\/[\w-]{1,20})$/.test(k);
+function roFlat(ro) {
+  const f = {};
+  CLS.forEach(c => ro[c].slice(0, 30).forEach((s, i) => { const k = `c${c}/s${i}/`; if (s.n) f[k + "n"] = s.n.slice(0, 20); if (s.h) f[k + "h"] = true; Object.keys(s.e).forEach(e => { if (s.e[e] && roKeyOk(k + "e/" + e)) f[k + "e/" + e] = true; }); }));
+  return f;
+}
+function roSetCell(k, v) {
+  const [c, i, t, e] = k.split("/"), s = S.ro[+c.slice(1)][+i.slice(1)];
+  if (t === "n") s.n = typeof v === "string" ? v : ""; else if (t === "h") s.h = !!v; else if (v) s.e[e] = true; else delete s.e[e];
+}
+let roBase = {}, roBusy = false, roRetry = 0, roES = null, roLive = false, roLoaded = false, roOld = {};
+const roNamed = l => (l || []).filter(s => s && String(s.n || "").trim()).length;
+const roDiff = () => { const a = roFlat(S.ro), d = {}; new Set([...Object.keys(a), ...Object.keys(roBase)]).forEach(k => { if (a[k] !== roBase[k]) d[k] = a[k] ?? null; }); return d; };
+const roStat = (t, cls) => { $("roSt").textContent = t; $("roSt").className = "ro-st " + (cls || ""); };
+let roPendTx = "";
+function roKeepPend(d) { const t = Object.keys(d).length ? JSON.stringify(d) : ""; if (t === roPendTx) return; roPendTx = t; try { t ? localStorage.setItem(RO_PEND, t) : localStorage.removeItem(RO_PEND); } catch (e) {} }
+function roStart() {
+  if (!RO_DB) { roStat("이 기기에만 저장됩니다"); return; }
+  try {
+    const old = localStorage.getItem(RO_OLD);
+    if (old === null) { /* 처음 한 번: 이 기기에만 있던 옛 명단은 따로 두고, 화면에서 불러올지 묻는다 */
+      CLS.forEach(c => { if (roNamed(S.ro[c])) roOld[c] = S.ro[c]; });
+      localStorage.setItem(RO_OLD, JSON.stringify(roOld)); S.ro = blankRoster(); localStorage.setItem(KEY, JSON.stringify(S));
+    } else roOld = JSON.parse(old) || {};
+  } catch (e) {}
+  roBase = roFlat(S.ro);
+  try { roPendTx = localStorage.getItem(RO_PEND) || ""; const p = JSON.parse(roPendTx || "{}"); Object.keys(p).filter(roKeyOk).forEach(k => { roSetCell(k, p[k]); if (p[k] === null) roBase[k] = roBase[k] ?? ""; else if (roBase[k] === p[k]) delete roBase[k]; }); } catch (e) {}
+  roStat("명단을 불러오는 중…");
+  roPull(); roPush(); roWatch();
+}
+function roApply(next) {
+  const cur = roFlat(S.ro); let ch = false;
+  new Set([...Object.keys(next), ...Object.keys(roBase)]).forEach(k => { if (next[k] !== roBase[k] && cur[k] === roBase[k]) { roSetCell(k, next[k]); ch = true; } });
+  roBase = next; roLoaded = true;
+  if (ch) save();
+  roCells(); roShow();
+}
+function roMerge(path, data) {
+  const pre = path.split("/").filter(Boolean).join("/"), next = {};
+  Object.keys(roBase).forEach(k => { if (pre && k !== pre && !k.startsWith(pre + "/")) next[k] = roBase[k]; });
+  const walk = (k, v) => { if (v === null || v === undefined) return; if (typeof v === "object") Object.keys(v).forEach(x => walk(k ? k + "/" + x : x, v[x])); else if (roKeyOk(k) && v !== "") next[k] = v; };
+  walk(pre, data); return next;
+}
+const roFetch = (o = {}) => { const ab = new AbortController(), t = setTimeout(() => ab.abort(), 12000); return fetch(`${RO_DB}/ro.json`, { cache: "no-store", signal: ab.signal, ...o }).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).finally(() => clearTimeout(t)); };
+async function roPull() {
+  if (!RO_DB) return;
+  try { const d = await roFetch(); if (!roBusy) roApply(roMerge("", d)); } catch (e) { roShow(true); }
+}
+async function roPush() {
+  if (!RO_DB) return true;
+  const d = roDiff(); roKeepPend(d);
+  if (roBusy) return false;
+  if (!Object.keys(d).length) { roShow(); return true; }
+  clearTimeout(roRetry); roBusy = true; roStat("저장 중…");
+  let ok = false;
+  try { await roFetch({ method: "PATCH", body: JSON.stringify(d) }); ok = true; } catch (e) {}
+  roBusy = false;
+  if (!ok) { roShow(true); roRetry = setTimeout(roPush, 5000); return false; }
+  Object.keys(d).forEach(k => { if (d[k] === null) delete roBase[k]; else roBase[k] = d[k]; });
+  return roPush();
+}
+function roShow(fail) {
+  if (!RO_DB || roBusy) return;
+  if (Object.keys(roDiff()).length) roStat(fail ? "⚠ 인터넷 연결을 확인해 주세요. 연결되면 자동으로 저장됩니다." : "저장 중…", fail ? "bad" : "");
+  else if (fail) roStat("⚠ 최신 명단을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.", "bad");
+  else if (roLoaded) roStat("✓ 저장됨 · 다음에 접속해도 그대로 나와요", "ok");
+}
+/* 명단 화면을 보고 있을 때만 실시간 연결을 연다(무료 저장소의 동시 접속 수 제한 때문) */
+function roWatch() {
+  if (!RO_DB) return;
+  const on = !document.hidden && window.__deck && window.__deck.cur() === "roster";
+  if (!on) { if (roES) roES.close(); roES = null; roLive = false; return; }
+  if (roES && roES.readyState !== 2) return;
+  const es = roES = new EventSource(`${RO_DB}/ro.json`); roLive = false;
+  const got = f => e => { if (es !== roES) return; let m; try { m = JSON.parse(e.data); } catch (x) { return; } if (!m) return; roLive = true; f(m); };
+  es.addEventListener("put", got(m => roApply(roMerge(m.path, m.data))));
+  es.addEventListener("patch", got(m => { Object.keys(m.data || {}).forEach(k => roApply(roMerge(m.path + "/" + k, m.data[k]))); }));
+  es.onerror = () => { roLive = false; };
+}
+setInterval(() => { roWatch(); if (roES && !roLive) roPull(); else if (roES) roCells(); }, 10000);
+addEventListener("deckchange", roWatch);
+const roLeave = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} if (!RO_DB) return; const d = roDiff(); roKeepPend(d); if (Object.keys(d).length) fetch(`${RO_DB}/ro.json`, { method: "PATCH", body: JSON.stringify(d), keepalive: true }).catch(() => {}); };
+document.addEventListener("visibilitychange", () => { if (document.hidden) roLeave(); roWatch(); });
+addEventListener("pagehide", roLeave);
+addEventListener("online", () => { roPush(); roPull(); });
+/* 다른 기기에서 바뀐 칸만 고쳐 그림. 방금까지 입력하던 칸은 3초 동안 건드리지 않음 */
+let roTyped = -1e4;
+$("rostTb").addEventListener("input", () => { roTyped = performance.now(); });
+function roCells() {
+  const ro = S.ro[curCls], tb = $("rostTb");
+  tb.querySelectorAll("[data-nm]").forEach(i => { const v = ro[+i.dataset.nm].n; if (!(i === document.activeElement && performance.now() - roTyped < 3000) && i.value !== v) i.value = v; });
+  tb.querySelectorAll("[data-st]").forEach(b => { b.checked = !!ro[+b.dataset.st].e[b.dataset.e]; });
+  tb.querySelectorAll("[data-hp]").forEach(b => { b.checked = !!ro[+b.dataset.hp].h; });
+  rosterStats(); roOldPaint();
+}
+function roOldPaint() {
+  const el = $("roOld"), c = curCls, n = roNamed(roOld[c]);
+  el.hidden = !(n && roLoaded && !roNamed(S.ro[c])); if (el.hidden) return;
+  el.innerHTML = `전에 이 기기에 적어 둔 <b>${c}반 명단(${n}명)</b>이 있어요. 공용 명단으로 불러올까요? <button class="btn teal sm" id="roOldY">불러오기</button> <button class="btn lt sm" id="roOldN">버리기</button>`;
+  const drop = () => { delete roOld[c]; try { localStorage.setItem(RO_OLD, JSON.stringify(roOld)); } catch (e) {} };
+  $("roOldY").onclick = () => { S.ro[c] = normalize({ ...S, ro: { [c]: roOld[c] } }).ro[c]; drop(); save(); toast(`${c}반 명단을 불러왔어요`); renderRoster(); };
+  $("roOldN").onclick = () => { drop(); roOldPaint(); };
+}
+$("roSave").onclick = async () => {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+  if (!RO_DB) { toast("이 기기에 저장했어요"); return; }
+  for (let i = 0; roBusy && i < 130; i++) await new Promise(r => setTimeout(r, 100));
+  toast(await roPush() ? `${curCls}반 명단을 저장했어요` : "아직 저장하지 못했어요. 인터넷 연결을 확인해 주세요.");
+};
+if (qs.get("from") === "tablet") { $("roBack").hidden = false; $("roBack").onclick = () => history.back(); }
 
 /* ---------- 4. 준비 · 체크리스트 ---------- */
 function renderPrep() {
@@ -1811,12 +1891,18 @@ $("impF").onchange = async () => {
   const f = $("impF").files[0]; $("impF").value = ""; if (!f) return;
   let d; try { d = JSON.parse(await f.text()); } catch (e) { toast("JSON 파일을 읽지 못했어요"); return; }
   if (!d || !d.ev || !d.ro) { toast("이 앱에서 저장한 파일이 아니에요"); return; }
-  confirmBox("이 파일로 바꿀까요?", `지금 화면의 기록·명단이 <b>${esc(f.name)}</b> 내용으로 바뀝니다.`, "불러오기", () => { S = normalize(d); save("불러오기 완료"); renderAll(); renderSetup(); });
+  confirmBox("이 파일로 바꿀까요?", `지금 화면의 기록·설정이 <b>${esc(f.name)}</b> 내용으로 바뀝니다.${RO_DB ? '<br><br><label><input type="checkbox" id="impRo"> 모든 기기가 함께 쓰는 <b>공용 명단</b>도 이 파일 내용으로 되돌리기</label>' : ""}`, "불러오기", () => { const ro = S.ro, keep = RO_DB && !$("impRo").checked; S = normalize(d); if (keep) S.ro = ro; save("불러오기 완료"); renderAll(); renderSetup(); });
 };
-$("wipeAll").onclick = () => modal(`<h3>전체 초기화</h3><p>모든 기록·명단·체크리스트가 지워지고 처음 상태로 돌아갑니다. 되돌릴 수 없으니 먼저 JSON 파일로 저장해 두세요.</p><p>계속하려면 아래 칸에 <b>초기화</b>라고 적으세요.</p><input class="inp mt" id="wpTx" placeholder="초기화"><div class="bar-acts"><button class="btn lt" id="wpExp">먼저 JSON 저장</button><button class="btn coral" id="wpOk" disabled>모두 지우기</button><button class="btn lt" id="wpNo">취소</button></div>`, () => {
+$("wipeAll").onclick = () => modal(`<h3>전체 초기화</h3><p>이 기기의 기록·설정·체크리스트가 지워지고 처음 상태로 돌아갑니다. 공용 명단은 그대로 남습니다. 되돌릴 수 없으니 먼저 JSON 파일로 저장해 두세요.</p><p>계속하려면 아래 칸에 <b>초기화</b>라고 적으세요.</p><input class="inp mt" id="wpTx" placeholder="초기화"><div class="bar-acts"><button class="btn lt" id="wpExp">먼저 JSON 저장</button><button class="btn coral" id="wpOk" disabled>모두 지우기</button><button class="btn lt" id="wpNo">취소</button></div>`, () => {
   $("wpTx").focus(); $("wpTx").oninput = () => { $("wpOk").disabled = $("wpTx").value.trim() !== "초기화"; };
   $("wpExp").onclick = () => $("exp").click(); $("wpNo").onclick = () => ov.classList.remove("show");
-  $("wpOk").onclick = () => { S = fresh(); ov.classList.remove("show"); save("전체 초기화 완료"); renderAll(); renderSetup(); };
+  $("wpOk").onclick = () => { const ro = S.ro; S = fresh(); if (RO_DB) S.ro = ro; ov.classList.remove("show"); save("전체 초기화 완료"); renderAll(); renderSetup(); };
+});
+
+$("wipeRo").onclick = () => modal(`<h3>공용 명단 모두 지우기</h3><p><b>모든 기기</b>에서 1반~10반 명단이 전부 지워집니다. 되돌리려면 미리 저장해 둔 JSON 파일이 필요합니다.</p><p>계속하려면 아래 칸에 <b>명단 삭제</b>라고 적으세요.</p><input class="inp mt" id="wrTx" placeholder="명단 삭제"><div class="bar-acts"><button class="btn lt" id="wrExp">먼저 JSON 저장</button><button class="btn coral" id="wrOk" disabled>모두 지우기</button><button class="btn lt" id="wrNo">취소</button></div>`, () => {
+  $("wrTx").focus(); $("wrTx").oninput = () => { $("wrOk").disabled = $("wrTx").value.trim() !== "명단 삭제"; };
+  $("wrExp").onclick = () => $("exp").click(); $("wrNo").onclick = () => ov.classList.remove("show");
+  $("wrOk").onclick = async () => { ov.classList.remove("show"); if (RO_DB) await roPull(); S.ro = blankRoster(); save(); renderAll(); toast("명단을 지웠어요"); };
 });
 
 /* ---------- 5. 함성 경마 ---------- */
@@ -2124,12 +2210,6 @@ function startNet() {
       const o = RC.cls[d.c - 1];
       if (d.t === "hello") { if (o.conn && o.conn !== conn) try { o.conn.close(); } catch (e) {} o.conn = conn; pushTablet(o); paintConn(); if (NET.remotes.size) pushAll(); return; }
       if (o.conn !== conn) return;
-      if (d.t === "ro-get") { sendTo(o, { t: "ro", evs: SCORED().map(e => ({ id: e.id, s: e.short || e.name, need: +e.need || 0 })), list: S.ro[o.c].map(x => ({ n: x.n, e: { ...x.e }, h: x.h })) }); return; }
-      if (d.t === "ro-set") { const i = +d.i, x = S.ro[o.c] && S.ro[o.c][i]; if (!x || !(i >= 0 && i < 30)) return;
-        if (typeof d.n === "string") x.n = d.n.slice(0, 20);
-        if (typeof d.e === "string" && SCORED().some(e => e.id === d.e)) { if (d.v) x.e[d.e] = true; else delete x.e[d.e]; }
-        if (typeof d.h === "boolean") x.h = d.h;
-        save(); roRemote(o.c); return; }
       if (d.t === "lvl") { o.v = Math.max(0, Math.min(100, +d.v || 0)); o.at = performance.now(); }
       if (d.t === "arrive") trArrive(o.c);
     });
@@ -2221,9 +2301,9 @@ addEventListener("deckchange", () => { if (window.__deck && window.__deck.cur() 
 $("awSnd").onclick = () => { AW.snd = !AW.snd; $("awSnd").textContent = "북소리: " + (AW.snd ? "켬" : "끔"); };
 
 function renderAll() { $("cvTitle").textContent = S.title; { const sc = SCORED(); $("cvCount").textContent = `1반~10반 · 1부 반별 종목 ${sc.filter(e => e.part !== "2").length}개 · 2부 팀별 종목 ${sc.filter(e => e.part === "2").length}개`; } renderAward(); renderHowto(); renderGear(); renderFlow(); renderBoard(); renderRec(); renderRoster(); renderPrep(); renderSummary(); renderLive(); }
-renderAll(); renderSetup(); tmPaint(); renderRemoteBox(); startNet(); renderTabQR(true);
+roStart(); renderAll(); renderSetup(); tmPaint(); renderRemoteBox(); startNet(); renderTabQR(true);
 $("saved").textContent = "자동 저장 켜짐";
-window.addEventListener("storage", e => { if (e.key === KEY) { try { S = normalize(JSON.parse(e.newValue)); renderAll(); } catch (x) {} } });
+window.addEventListener("storage", e => { if (e.key === KEY) { try { const ro = S.ro; S = normalize(JSON.parse(e.newValue)); if (RO_DB) S.ro = ro; renderAll(); } catch (x) {} } });
 }
 }
 
