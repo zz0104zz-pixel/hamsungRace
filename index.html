@@ -485,6 +485,7 @@ body.screen .scr-exit { display: inline-flex; }
 @media (max-width: 520px) { .laps { grid-template-columns: repeat(2, minmax(0,1fr)); } }
 
 /* 명단 */
+.rost tr[hidden] { display: none; } .rost .inp[readonly] { border-color: transparent; background: transparent; font-weight: 700; } .rost tr.miss .inp[readonly] { background: #FCEBE7; }
 .ro-st { font-size: 16px; font-weight: 700; color: var(--sub); } .ro-st.ok { color: #177C6F; } .ro-st.bad { color: #C0402A; }
 .rost { width: 100%; border-collapse: separate; border-spacing: 0; background: #fff; border: 1px solid var(--line); border-radius: 18px; }
 .rost th { position: sticky; top: 0; background: var(--ink); color: #fff; font-size: 13.5px; font-weight: 700; padding: 8px 4px; text-align: center; line-height: 1.25; z-index: 1; }
@@ -844,7 +845,7 @@ body.screen .lvt .t { font-size: clamp(30px, 5.6vh, 70px); }
     </div>
     <div class="cv-quick">
       <button data-goto="howto" style="--c:var(--gold)"><span class="ic">📖</span><b>경기 방법</b><small>종목별 진행 순서와 반칙</small></button>
-      <button data-goto="roster" style="--c:var(--coral)"><span class="ic">📝</span><b>명단 작성</b><small>우리 반 출전 종목·도우미 적기</small></button>
+      <button data-goto="roster" style="--c:var(--coral)"><span class="ic">📝</span><b>명단 작성</b><small>우리 반 출전 종목·도우미 고르기</small></button>
       <button data-goto="gear" style="--c:var(--teal)"><span class="ic">🎒</span><b>준비물</b><small>종목별 준비물과 준비 반</small></button>
       <button data-goto="tabqr" style="--c:var(--indigo)"><span class="ic">📱</span><b>태블릿 QR</b><small>반 태블릿으로 찍어 접속</small></button>
     </div>
@@ -883,7 +884,7 @@ body.screen .lvt .t { font-size: clamp(30px, 5.6vh, 70px); }
   <div class="wrap">
     <div class="kicker"><span class="no">05</span>ROSTER &amp; HELPERS</div>
     <h2 class="st">반별 <em>명단 작성</em></h2>
-    <p class="lead">우리 반을 고르고 이름을 적은 뒤, 나갈 종목과 도우미를 체크하세요. <b>누구나 어느 기기에서든</b> 고칠 수 있고, 적은 내용은 모든 기기에 똑같이 나타납니다. 아래 줄에 종목별 출전 인원이 바로 집계됩니다. <b style="color:var(--coral)">빨간 이름칸</b>은 아무 종목에도 체크되지 않은 학생입니다.</p>
+    <p class="lead">우리 반을 고르고, 학생마다 나갈 종목과 도우미를 체크하세요. <b>누구나 어느 기기에서든</b> 고를 수 있고, 체크한 내용은 모든 기기에 똑같이 나타납니다. 아래 줄에 종목별 출전 인원이 바로 집계됩니다. <b style="color:var(--coral)">빨간 이름칸</b>은 아무 종목에도 체크되지 않은 학생입니다. 학생 이름은 선생님이 등록합니다.</p>
     <div class="chips" id="clsChips"></div>
     <div class="nt mt" id="roOld" hidden></div>
     <div class="bar-acts">
@@ -891,6 +892,7 @@ body.screen .lvt .t { font-size: clamp(30px, 5.6vh, 70px); }
     </div>
     <div class="bar-acts">
       <button class="btn lt sm" id="roBack" hidden>← 태블릿 대기 화면으로</button>
+      <button class="btn lt sm" id="roAdm">🔒 이름 등록·수정 (선생님)</button>
       <button class="btn lt sm" id="pasteTgl">이름 한꺼번에 붙여넣기</button>
       <button class="btn lt sm" id="allCheck">‘반 전체’ 종목 모두 체크</button>
       <span class="muted" id="roSum"></span>
@@ -900,6 +902,7 @@ body.screen .lvt .t { font-size: clamp(30px, 5.6vh, 70px); }
       <textarea class="inp" id="pasteTx" rows="6" placeholder="1, 김하늘&#10;2, 이바다&#10;3, 박산"></textarea>
       <div class="bar-acts"><button class="btn teal sm" id="pasteGo">이 반 명단에 넣기</button><span class="muted">이미 적힌 이름은 같은 번호 자리에서 바뀝니다.</span></div>
     </div>
+    <div class="nt mt" id="roNone" hidden></div>
     <div class="rost-wrap mt"><table class="rost" id="rostTb"></table></div>
     <div class="h4 mt" style="margin-top:30px"><span class="dot" style="background:var(--teal)"></span>전체 반 출전 현황 <span class="muted" style="font-weight:500">초록 맞음 · 노랑 부족 · 빨강 초과</span></div>
     <div class="scroll"><table class="pts ovgrid" id="ovTb"></table></div>
@@ -923,7 +926,7 @@ body.screen .lvt .t { font-size: clamp(30px, 5.6vh, 70px); }
   <div class="wrap">
     <div class="kicker"><span class="no">QR</span>CLASS TABLETS</div>
     <h2 class="st">반별 <em>태블릿 QR</em></h2>
-    <p class="lead">반 태블릿 카메라로 <b>자기 반 QR</b>을 찍으세요. 이 화면 하나로 <b>도착! 기록</b>, <b>함성 경마</b>, <b>우리 반 명단 작성</b>을 모두 합니다.</p>
+    <p class="lead">반 태블릿 카메라로 <b>자기 반 QR</b>을 찍으세요. 이 화면 하나로 <b>도착! 기록</b>, <b>함성 경마</b>, <b>우리 반 종목 선택</b>을 모두 합니다.</p>
     <div id="tqBox"></div>
   </div>
 </section>
@@ -1161,7 +1164,7 @@ if (TABLET) {
   <div class="cls" id="pCls">${c}반</div><div class="msg" id="pMsg">본 화면에 연결하는 중…</div>
   <div class="clk" id="pClk" hidden>0:00.0</div>
   <button class="arr" id="pArr" hidden>도착!</button>
-  <div class="vb" id="pVb" hidden><i id="pBar"></i></div><button class="btn big" id="pMic" hidden>마이크 켜고 응원 참가</button><button class="btn robtn" id="pRo" hidden>📝 우리 반 명단 작성</button>
+  <div class="vb" id="pVb" hidden><i id="pBar"></i></div><button class="btn big" id="pMic" hidden>마이크 켜고 응원 참가</button><button class="btn robtn" id="pRo" hidden>📝 우리 반 종목 선택</button>
   <div class="sub" id="pSub">화면이 꺼지지 않게 충전기에 연결해 두세요.</div>`;
   document.body.appendChild(pl);
   let st = { act: "idle" }, base = 0, sent = false, mic = false, raf = 0;
@@ -1186,7 +1189,7 @@ if (TABLET) {
       $("pMsg").textContent = { lobby: mic ? "준비! 출발을 기다리세요" : "함성 경마 · 마이크를 켜 주세요", countdown: "곧 출발합니다…", race: "지금 크게 외쳐요!", done: st.rank ? st.rank + "등!" : "경주 끝" }[st.ph] || "함성 경마";
     } else $("pMsg").textContent = mic ? "마이크 켜짐 · 선생님 신호를 기다려요" : "대기 중 · 선생님 신호를 기다려요";
   }
-  /* --- 우리 반 명단 작성: 공용 명단 화면으로 이동 --- */
+  /* --- 우리 반 종목 선택: 공용 명단 화면으로 이동 --- */
   $("pRo").onclick = () => { location.href = `${location.origin}${location.pathname}?cls=${c}&from=tablet#roster`; };
   const cli = makeClient(hostId, { t: "hello", role: "tablet", c }, d => {
     if (!d || d.t !== "st") return;
@@ -1422,6 +1425,7 @@ const isAdminPw = t => pwHash(String(t || "").trim()) === ADMIN_H;
 function admPaint() {
   const b = $("admBtn"); if (b) { b.classList.toggle("on", ADM.ok); b.innerHTML = ADM.ok ? "🔓 관리자 모드" : "🔒 관리자"; b.title = ADM.ok ? "눌러서 관리자 모드 끝내기" : "관리자 비밀번호 입력"; }
   document.querySelectorAll("#menu button").forEach(m => { const sl = window.__deck && window.__deck.slides[+m.dataset.i]; if (sl) m.textContent = sl.dataset.title + (ADMIN_SLIDES.has(sl.id) && !ADM.ok ? " 🔒" : ""); });
+  renderRoster(); /* 이름 칸은 관리자만 고칠 수 있음 */
 }
 function askAdmin(then) {
   modal(`<h3>관리자 비밀번호</h3><p>이 화면은 선생님(관리자)만 쓸 수 있어요. 비밀번호를 입력하세요.</p>
@@ -1637,7 +1641,8 @@ const needOf = (e, c) => e.need ? +e.need : S.ro[c].filter(s => s.n.trim()).leng
 function rosterStats() {
   const ev = SCORED(), ro = S.ro[curCls];
   const cnt = e => ro.filter(s => s.e[e.id]).length;
-  $("rostTb").querySelectorAll("tbody tr").forEach((tr, i) => { const s = ro[i], k = ev.filter(e => s.e[e.id]).length; tr.classList.toggle("miss", !!(s.n.trim() && k === 0 && !s.h)); tr.lastElementChild.textContent = k || ""; });
+  $("rostTb").querySelectorAll("tbody tr").forEach((tr, i) => { const s = ro[i], k = ev.filter(e => s.e[e.id]).length; tr.classList.toggle("miss", !!(s.n.trim() && k === 0 && !s.h)); tr.lastElementChild.textContent = k || ""; tr.hidden = !ADM.ok && !s.n.trim(); });
+  $("roNone").hidden = ADM.ok || ro.some(s => s.n.trim()); $("roNone").textContent = `${curCls}반은 아직 이름이 등록되지 않았어요. 선생님이 등록하면 여기서 종목을 고를 수 있어요.`;
   const ft = $("rostTb").querySelector("tfoot tr");
   if (ft) ft.innerHTML = `<td colspan="2">출전 인원</td>${ev.map(e => { const n = cnt(e), need = needOf(e, curCls); return `<td class="st-${n === need ? "ok" : n > need ? "over" : "under"}">${n}/${need}</td>`; }).join("")}<td>${ro.filter(s => s.h).length}</td><td></td>`;
   $("clsChips").querySelectorAll("[data-cls]").forEach(b => { const c = +b.dataset.cls; b.querySelector("small").textContent = S.ro[c].filter(s => s.n.trim()).length + "명"; });
@@ -1652,14 +1657,16 @@ function renderRoster() {
   const cnt = e => ro.filter(s => s.e[e.id]).length;
   const stat = e => { const n = cnt(e), need = needOf(e, curCls); return n === need ? "ok" : n > need ? "over" : "under"; };
   $("rostTb").innerHTML = `<thead><tr><th>번호</th><th>이름</th>${ev.map(e => `<th title="${esc(e.name)}">${esc(e.short || e.name)}<br><small style="font-weight:500;opacity:.75">${e.need ? e.need + "명" : "전원"}</small></th>`).join("")}<th>도우미</th><th>종목 수</th></tr></thead>
-  <tbody>${ro.map((s, i) => { const k = ev.filter(e => s.e[e.id]).length, miss = s.n.trim() && k === 0 && !s.h; return `<tr class="${miss ? "miss" : ""}"><td class="no">${i + 1}</td><td class="nmc"><input class="inp" data-nm="${i}" maxlength="20" value="${esc(s.n)}" aria-label="${i + 1}번 이름"></td>${ev.map(e => `<td><input type="checkbox" data-st="${i}" data-e="${e.id}" ${s.e[e.id] ? "checked" : ""} aria-label="${i + 1}번 ${esc(e.short || e.name)}"></td>`).join("")}<td><input type="checkbox" data-hp="${i}" ${s.h ? "checked" : ""} aria-label="${i + 1}번 도우미"></td><td>${k || ""}</td></tr>`; }).join("")}</tbody>
+  <tbody>${ro.map((s, i) => { const k = ev.filter(e => s.e[e.id]).length, miss = s.n.trim() && k === 0 && !s.h; return `<tr class="${miss ? "miss" : ""}"><td class="no">${i + 1}</td><td class="nmc"><input class="inp" data-nm="${i}" maxlength="20" ${ADM.ok ? "" : 'readonly tabindex="-1"'} value="${esc(s.n)}" aria-label="${i + 1}번 이름"></td>${ev.map(e => `<td><input type="checkbox" data-st="${i}" data-e="${e.id}" ${s.e[e.id] ? "checked" : ""} aria-label="${i + 1}번 ${esc(e.short || e.name)}"></td>`).join("")}<td><input type="checkbox" data-hp="${i}" ${s.h ? "checked" : ""} aria-label="${i + 1}번 도우미"></td><td>${k || ""}</td></tr>`; }).join("")}</tbody>
   <tfoot><tr><td colspan="2">출전 인원</td>${ev.map(e => { const st = stat(e); return `<td class="st-${st}">${cnt(e)}/${needOf(e, curCls)}</td>`; }).join("")}<td>${ro.filter(s => s.h).length}</td><td></td></tr></tfoot>`;
   const tb = $("rostTb");
   tb.querySelectorAll("[data-nm]").forEach(i => { i.addEventListener("input", () => { ro[+i.dataset.nm].n = i.value; save(); }); i.addEventListener("change", () => { save(); rosterStats(); }); i.addEventListener("blur", () => { i.value = ro[+i.dataset.nm].n; }); });
   tb.querySelectorAll("[data-st]").forEach(b => b.onchange = () => { const s = ro[+b.dataset.st]; if (b.checked) s.e[b.dataset.e] = true; else delete s.e[b.dataset.e]; save(); rosterStats(); });
   tb.querySelectorAll("[data-hp]").forEach(b => b.onchange = () => { ro[+b.dataset.hp].h = b.checked; save(); rosterStats(); });
+  $("roAdm").hidden = ADM.ok; $("pasteTgl").hidden = !ADM.ok; if (!ADM.ok) $("pasteBox").hidden = true;
   rosterStats(); roOldPaint();
 }
+$("roAdm").onclick = () => askAdmin();
 $("pasteTgl").onclick = () => { $("pasteBox").hidden = !$("pasteBox").hidden; };
 $("pasteGo").onclick = () => {
   const lines = $("pasteTx").value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
@@ -1781,7 +1788,7 @@ function roCells() {
 }
 function roOldPaint() {
   const el = $("roOld"), c = curCls, n = roNamed(roOld[c]);
-  el.hidden = !(n && roLoaded && !roNamed(S.ro[c])); if (el.hidden) return;
+  el.hidden = !(ADM.ok && n && roLoaded && !roNamed(S.ro[c])); if (el.hidden) return;
   el.innerHTML = `전에 이 기기에 적어 둔 <b>${c}반 명단(${n}명)</b>이 있어요. 공용 명단으로 불러올까요? <button class="btn teal sm" id="roOldY">불러오기</button> <button class="btn lt sm" id="roOldN">버리기</button>`;
   const drop = () => { delete roOld[c]; try { localStorage.setItem(RO_OLD, JSON.stringify(roOld)); } catch (e) {} };
   $("roOldY").onclick = () => { S.ro[c] = normalize({ ...S, ro: { [c]: roOld[c] } }).ro[c]; drop(); save(); toast(`${c}반 명단을 불러왔어요`); renderRoster(); };
