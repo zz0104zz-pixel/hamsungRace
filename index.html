@@ -1734,7 +1734,7 @@ function roMerge(path, data) {
   const walk = (k, v) => { if (v === null || v === undefined) return; if (typeof v === "object") Object.keys(v).forEach(x => walk(k ? k + "/" + x : x, v[x])); else if (roKeyOk(k) && v !== "") next[k] = v; };
   walk(pre, data); return next;
 }
-const roFetch = (o = {}) => { const ab = new AbortController(), t = setTimeout(() => ab.abort(), 12000); return fetch(`${RO_DB}/ro.json`, { cache: "no-store", signal: ab.signal, ...o }).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).finally(() => clearTimeout(t)); };
+const roFetch = (o = {}, path = "ro") => { const ab = new AbortController(), t = setTimeout(() => ab.abort(), 12000); return fetch(`${RO_DB}/${path}.json`, { cache: "no-store", signal: ab.signal, ...o }).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).finally(() => clearTimeout(t)); };
 async function roPull() {
   if (!RO_DB) return;
   try { const d = await roFetch(); if (!roBusy) roApply(roMerge("", d)); } catch (e) { roShow(true); }
@@ -1824,13 +1824,15 @@ $("todoAdd").onclick = addTodo; $("todoIn").addEventListener("keydown", e => { i
 
 /* ---------- 6. 설정 ---------- */
 /* ---------- 경기 방법 · 안내 문구 편집 (관리자) ---------- */
-let edEv = null;
+let edEv = null, edDirty = false; /* edDirty: 아직 저장하지 않은 입력이 있음 */
+$("edBox").addEventListener("input", () => { edDirty = true; });
 function renderEditor() {
+  if (edDirty) return; /* 고치는 중인 문구를 지우지 않음 */
   const ev = SCORED(); if (!ev.length) { $("edChips").innerHTML = ""; $("edBox").innerHTML = ""; return; }
   if (!ev.some(e => e.id === edEv)) edEv = ev[0].id;
   const e = ev.find(x => x.id === edEv), h = howOf(e);
   $("edChips").innerHTML = ev.map(x => `<button class="chip${x.id === edEv ? " on" : ""}" data-ed="${x.id}">${x.no}. ${esc(x.short || x.name)}${x.how ? '<span class="ok">수정됨</span>' : ""}</button>`).join("");
-  $("edChips").querySelectorAll("[data-ed]").forEach(b => b.onclick = () => { edEv = b.dataset.ed; renderEditor(); });
+  $("edChips").querySelectorAll("[data-ed]").forEach(b => b.onclick = () => { if (edDirty) edCommit(); edEv = b.dataset.ed; renderEditor(); });
   $("edBox").innerHTML = `<div class="ed-grid">
       <label><span class="flb">종목 이름</span><input class="inp" data-f="name" value="${esc(e.name || "")}"></label>
       <label><span class="flb">짧은 이름 (표·버튼용)</span><input class="inp" data-f="short" value="${esc(e.short || "")}"></label>
@@ -1842,17 +1844,88 @@ function renderEditor() {
     <label class="ed-wide"><span class="flb">순위 정하는 방법</span><input class="inp" data-h="rank" value="${esc(h.rank || "")}"></label>
     <label class="ed-wide"><span class="flb">경기 방법 (한 줄에 한 단계)</span><textarea class="inp" data-h="steps">${esc((h.steps || []).join("\n"))}</textarea></label>
     <label class="ed-wide"><span class="flb">반칙 · 주의할 점</span><textarea class="inp sm" data-h="foul">${esc(h.foul || "")}</textarea></label>
-    <div class="bar-acts" style="margin-top:14px"><button class="btn teal" id="edSave">저장</button>${e.how ? '<button class="btn lt" id="edReset">경기 방법 처음 문구로 되돌리기</button>' : ""}<span class="muted">참가 인원 숫자(명단 확인용)는 위 표의 ‘반당 인원’에서 바꿉니다.</span></div>`;
-  $("edSave").onclick = () => {
-    $("edBox").querySelectorAll("[data-f]").forEach(i => { e[i.dataset.f] = i.value.trim(); });
-    if (!e.name) e.name = e.short || "종목";
-    const nh = { rank: $("edBox").querySelector('[data-h="rank"]').value.trim(), steps: $("edBox").querySelector('[data-h="steps"]').value.split("\n").map(t => t.trim()).filter(Boolean), foul: $("edBox").querySelector('[data-h="foul"]').value.trim() };
-    const base = HOWTO[e.id] || {};
+    <div class="bar-acts" style="margin-top:14px"><button class="btn teal" id="edSave">저장</button>${e.how ? '<button class="btn lt" id="edReset">경기 방법 처음 문구로 되돌리기</button>' : ""}<span class="muted">참가 인원 숫자(명단 확인용)는 위 표의 ‘반당 인원’에서 바꿉니다.</span></div><div class="ro-st" id="txSt" style="margin-top:10px"></div>`;
+  $("edSave").onclick = edCommit;
+  if ($("edReset")) $("edReset").onclick = () => confirmBox("처음 문구로 되돌릴까요?", `<b>${esc(e.name)}</b>의 순위 방법·경기 방법·반칙 문구가 처음 상태로 돌아갑니다.`, "되돌리기", () => { const x = S.ev.find(v => v.id === e.id); if (!x) return; delete x.how; edDirty = false; save(); renderAll(); renderSetup(); txSend([x.id], "처음 문구로 되돌렸어요"); });
+  txShow();
+}
+/* 화면을 그린 뒤 S가 새로 바뀌었을 수 있으므로(다른 탭의 저장 등) 종목은 반드시 지금의 S에서 다시 찾는다 */
+function edCommit() {
+  const e = S.ev.find(x => x.id === edEv), box = $("edBox"); if (!e) return;
+  const changed = i => i.value !== i.defaultValue, val = k => box.querySelector(`[data-h="${k}"]`).value;
+  box.querySelectorAll("[data-f]").forEach(i => { if (changed(i)) e[i.dataset.f] = i.value.trim(); });
+  if (!e.name) e.name = e.short || "종목";
+  if ([...box.querySelectorAll("[data-h]")].some(changed)) {
+    const nh = { rank: val("rank").trim(), steps: val("steps").split("\n").map(t => t.trim()).filter(Boolean), foul: val("foul").trim() }, base = HOWTO[e.id] || {};
     const same = nh.rank === (base.rank || "") && nh.foul === (base.foul || "") && JSON.stringify(nh.steps) === JSON.stringify(base.steps || []);
     if (same) delete e.how; else e.how = nh;
-    save(`${e.short || e.name} 안내 문구 저장`); renderAll(); renderSetup(); toast("저장했어요");
-  };
-  if ($("edReset")) $("edReset").onclick = () => confirmBox("처음 문구로 되돌릴까요?", `<b>${esc(e.name)}</b>의 순위 방법·경기 방법·반칙 문구가 처음 상태로 돌아갑니다.`, "되돌리기", () => { delete e.how; save("경기 방법 되돌림"); renderAll(); renderSetup(); });
+  }
+  edDirty = false; save(); renderAll(); renderSetup(); txSend([e.id], "저장했어요");
+}
+
+/* ---------- 공용 안내 문구: 관리자가 저장한 문구를 모든 기기가 함께 봄 ----------
+   종목 하나가 저장 단위(/txt/{종목id} = JSON 문자열). 아직 못 보낸 종목은 TX_PEND에 남겨 두었다가 다시 보낸다. */
+const TX_PEND = "sportsday-txt-pend", TX_F = ["name", "short", "people", "gear", "prep", "note"], TX_MAX = 5000;
+let txSeq = 0, txState = "", txTimer = 0;
+const txOf = e => JSON.stringify({ ...Object.fromEntries(TX_F.map(k => [k, String(e[k] ?? "")])), how: e.how || null });
+const txPend = () => { try { const a = JSON.parse(localStorage.getItem(TX_PEND) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
+const txKeep = a => { try { a.length ? localStorage.setItem(TX_PEND, JSON.stringify([...new Set(a)])) : localStorage.removeItem(TX_PEND); } catch (e) {} };
+function txShow() {
+  const el = $("txSt"); if (!el) return;
+  const t = { ok: "✓ 모든 기기에 같은 문구가 보여요", rule: "⚠ 지금은 이 기기에만 저장돼요. 공용 저장소(Firebase) 규칙을 새로 게시하면 다른 기기에도 보여요.", net: "⚠ 인터넷 연결을 확인해 주세요. 연결되면 다른 기기에도 보여요." }[txState];
+  el.textContent = t || ""; el.className = "ro-st " + (txState === "ok" ? "ok" : txState ? "bad" : "");
+}
+const txFail = e => { txState = /HTTP 40[13]/.test(e.message) ? "rule" : "net"; txShow(); };
+function txSet(e, str) {
+  let d; try { d = JSON.parse(str); } catch (x) { return false; }
+  if (!d || typeof d !== "object" || txOf(e) === str) return false;
+  TX_F.forEach(k => { if (typeof d[k] === "string") e[k] = d[k]; });
+  const h = d.how;
+  if (h && Array.isArray(h.steps)) e.how = { rank: String(h.rank || ""), steps: h.steps.map(String), foul: String(h.foul || "") }; else delete e.how;
+  return true;
+}
+async function txPush() {
+  const ids = txPend(), body = {};
+  SCORED().forEach(e => { if (ids.includes(e.id)) body[e.id] = txOf(e); });
+  if (!Object.keys(body).length) return true;
+  txSeq++;
+  try { await roFetch({ method: "PATCH", body: JSON.stringify(body) }, "txt"); } catch (e) { txFail(e); return false; }
+  txSeq++;
+  txKeep(txPend().filter(id => { const e = S.ev.find(x => x.id === id); return e && body[id] !== txOf(e); }));
+  txState = "ok"; txShow(); return true;
+}
+async function txSend(ids, msg) {
+  if (!RO_DB) { toast(msg); return; }
+  if (ids.some(id => txOf(S.ev.find(e => e.id === id)).length > TX_MAX)) { toast("문구가 너무 길어요. 줄여서 다시 저장해 주세요."); return; }
+  txKeep([...txPend(), ...ids]);
+  toast(await txPush() ? `${msg} · 모든 기기에 보여요` : txState === "rule" ? `${msg} · 이 기기에만 저장됨` : `${msg} · 인터넷이 연결되면 다른 기기에도 보여요`);
+}
+/* 다른 곳에서 바뀐 내용을 설정 화면에 반영하되, 커서가 있는 입력칸은 다시 그리지 않음 */
+function freshSetup() {
+  const a = document.activeElement;
+  if (!$("setup").contains(a)) renderSetup(); else if (!$("edBox").contains(a)) renderEditor();
+}
+async function txPull() {
+  if (!RO_DB) return;
+  const seq = txSeq; let d;
+  try { d = await roFetch({}, "txt") || {}; } catch (e) { txFail(e); return; }
+  if (seq !== txSeq) return; /* 불러오는 사이에 저장했으면 옛 내용으로 덮지 않음 */
+  const pend = txPend(); let ch = false;
+  SCORED().forEach(e => {
+    if (pend.includes(e.id)) return;
+    if (typeof d[e.id] === "string") { if (txSet(e, d[e.id])) ch = true; }
+    else if (e.how && ADM.ok) pend.push(e.id); /* 전에 이 기기에만 저장해 둔 문구를 공용으로 올림 */
+  });
+  txKeep(pend); txState = "ok"; txShow();
+  if (ch) { save(); if (/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || "")) { renderHowto(); renderGear(); renderFlow(); } else renderAll(); freshSetup(); }
+  txPush();
+}
+function txStart() {
+  if (!RO_DB) return;
+  txPull();
+  const again = () => { if (!document.hidden && performance.now() - txTimer > 5000) { txTimer = performance.now(); txPull(); } };
+  setInterval(again, 60000);
+  document.addEventListener("visibilitychange", again); addEventListener("deckchange", again); addEventListener("online", again);
 }
 
 function renderSetup() {
@@ -1871,16 +1944,18 @@ function renderSetup() {
     <td><input class="inp" data-k="prep" value="${esc(e.prep || "")}" placeholder="예) 4,10" style="width:110px"></td>
     <td>${e.mode === "team" ? `<div style="display:flex;flex-wrap:wrap;gap:6px">${CLS.map(c => `<label style="display:inline-flex;gap:4px;align-items:center;font-size:15px"><input type="checkbox" data-ta="${c}" ${(e.A || []).includes(c) ? "checked" : ""}>${c}</label>`).join("")}</div>` : '<span class="muted">-</span>'}</td></tr>`).join("")}</tbody>`;
   $("evSet").querySelectorAll("tr[data-row]").forEach(tr => {
-    const e = S.ev.find(x => x.id === tr.dataset.row);
+    const cur = () => S.ev.find(x => x.id === tr.dataset.row);
     tr.querySelectorAll("[data-k]").forEach(i => i.onchange = () => {
+      const e = cur(), was = txOf(e);
       const k = i.dataset.k, lk = R(e.id).locked;
       if (lk && ["mode", "better", "w"].includes(k)) { toast("잠긴 종목은 채점 방식을 바꿀 수 없어요"); renderSetup(); return; }
       e[k] = ["w", "need"].includes(k) ? (+i.value || (k === "w" ? 1 : 0)) : i.value;
       if (k === "need") e.people = e.need ? `반당 ${e.need}명` : (e.people && !/반당/.test(e.people) ? e.people : "반 전체");
       if (k === "mode" && e.mode === "team" && !e.A) { e.A = [1,3,5,7,9]; e.ta = e.ta || "A팀"; e.tb = e.tb || "B팀"; }
-      save("종목 설정"); renderAll(); renderSetup();
+      save("종목 설정"); renderAll(); renderSetup(); if (txOf(e) !== was) txSend([e.id], "종목 설정 저장");
     });
     tr.querySelectorAll("[data-ta]").forEach(b => b.onchange = () => {
+      const e = cur();
       if (R(e.id).locked) { toast("잠긴 종목은 팀을 바꿀 수 없어요"); renderSetup(); return; }
       const c = +b.dataset.ta; e.A = (e.A || []).filter(x => x !== c); if (b.checked) e.A.push(c); e.A.sort((a, b2) => a - b2); save("팀 구성"); renderAll();
     });
@@ -1898,12 +1973,12 @@ $("impF").onchange = async () => {
   const f = $("impF").files[0]; $("impF").value = ""; if (!f) return;
   let d; try { d = JSON.parse(await f.text()); } catch (e) { toast("JSON 파일을 읽지 못했어요"); return; }
   if (!d || !d.ev || !d.ro) { toast("이 앱에서 저장한 파일이 아니에요"); return; }
-  confirmBox("이 파일로 바꿀까요?", `지금 화면의 기록·설정이 <b>${esc(f.name)}</b> 내용으로 바뀝니다.${RO_DB ? '<br><br><label><input type="checkbox" id="impRo"> 모든 기기가 함께 쓰는 <b>공용 명단</b>도 이 파일 내용으로 되돌리기</label>' : ""}`, "불러오기", () => { const ro = S.ro, keep = RO_DB && !$("impRo").checked; S = normalize(d); if (keep) S.ro = ro; save("불러오기 완료"); renderAll(); renderSetup(); });
+  confirmBox("이 파일로 바꿀까요?", `지금 화면의 기록·설정이 <b>${esc(f.name)}</b> 내용으로 바뀝니다.${RO_DB ? '<br><br><label><input type="checkbox" id="impRo"> 모든 기기가 함께 쓰는 <b>공용 명단·안내 문구</b>도 이 파일 내용으로 되돌리기</label>' : ""}`, "불러오기", () => { const ro = S.ro, keep = RO_DB && !$("impRo").checked; S = normalize(d); if (keep) S.ro = ro; edDirty = false; save("불러오기 완료"); renderAll(); renderSetup(); if (!RO_DB) return; if (keep) { txKeep([]); txPull(); } else txSend(SCORED().map(e => e.id), "불러오기 완료"); });
 };
-$("wipeAll").onclick = () => modal(`<h3>전체 초기화</h3><p>이 기기의 기록·설정·체크리스트가 지워지고 처음 상태로 돌아갑니다. 공용 명단은 그대로 남습니다. 되돌릴 수 없으니 먼저 JSON 파일로 저장해 두세요.</p><p>계속하려면 아래 칸에 <b>초기화</b>라고 적으세요.</p><input class="inp mt" id="wpTx" placeholder="초기화"><div class="bar-acts"><button class="btn lt" id="wpExp">먼저 JSON 저장</button><button class="btn coral" id="wpOk" disabled>모두 지우기</button><button class="btn lt" id="wpNo">취소</button></div>`, () => {
+$("wipeAll").onclick = () => modal(`<h3>전체 초기화</h3><p>이 기기의 기록·설정·체크리스트가 지워지고 처음 상태로 돌아갑니다. 공용 명단과 공용 안내 문구는 그대로 남습니다. 되돌릴 수 없으니 먼저 JSON 파일로 저장해 두세요.</p><p>계속하려면 아래 칸에 <b>초기화</b>라고 적으세요.</p><input class="inp mt" id="wpTx" placeholder="초기화"><div class="bar-acts"><button class="btn lt" id="wpExp">먼저 JSON 저장</button><button class="btn coral" id="wpOk" disabled>모두 지우기</button><button class="btn lt" id="wpNo">취소</button></div>`, () => {
   $("wpTx").focus(); $("wpTx").oninput = () => { $("wpOk").disabled = $("wpTx").value.trim() !== "초기화"; };
   $("wpExp").onclick = () => $("exp").click(); $("wpNo").onclick = () => ov.classList.remove("show");
-  $("wpOk").onclick = () => { const ro = S.ro; S = fresh(); if (RO_DB) S.ro = ro; ov.classList.remove("show"); save("전체 초기화 완료"); renderAll(); renderSetup(); };
+  $("wpOk").onclick = () => { const ro = S.ro; S = fresh(); if (RO_DB) S.ro = ro; ov.classList.remove("show"); edDirty = false; txKeep([]); save("전체 초기화 완료"); renderAll(); renderSetup(); txPull(); };
 });
 
 $("wipeRo").onclick = () => modal(`<h3>공용 명단 모두 지우기</h3><p><b>모든 기기</b>에서 1반~10반 명단이 전부 지워집니다. 되돌리려면 미리 저장해 둔 JSON 파일이 필요합니다.</p><p>계속하려면 아래 칸에 <b>명단 삭제</b>라고 적으세요.</p><input class="inp mt" id="wrTx" placeholder="명단 삭제"><div class="bar-acts"><button class="btn lt" id="wrExp">먼저 JSON 저장</button><button class="btn coral" id="wrOk" disabled>모두 지우기</button><button class="btn lt" id="wrNo">취소</button></div>`, () => {
@@ -2310,7 +2385,10 @@ $("awSnd").onclick = () => { AW.snd = !AW.snd; $("awSnd").textContent = "북소�
 function renderAll() { $("cvTitle").textContent = S.title; { const sc = SCORED(); $("cvCount").textContent = `1반~10반 · 1부 반별 종목 ${sc.filter(e => e.part !== "2").length}개 · 2부 팀별 종목 ${sc.filter(e => e.part === "2").length}개`; } renderAward(); renderHowto(); renderGear(); renderFlow(); renderBoard(); renderRec(); renderRoster(); renderPrep(); renderSummary(); renderLive(); }
 roStart(); renderAll(); renderSetup(); tmPaint(); renderRemoteBox(); startNet(); renderTabQR(true);
 $("saved").textContent = "자동 저장 켜짐";
-window.addEventListener("storage", e => { if (e.key === KEY) { try { const ro = S.ro; S = normalize(JSON.parse(e.newValue)); if (RO_DB) S.ro = ro; renderAll(); } catch (x) {} } });
+txStart();
+const takeSaved = t => { try { const ro = S.ro; S = normalize(JSON.parse(t)); if (RO_DB) S.ro = ro; renderAll(); freshSetup(); } catch (x) {} };
+window.addEventListener("storage", e => { if (e.key === KEY) takeSaved(e.newValue); });
+window.addEventListener("pageshow", e => { if (e.persisted) { takeSaved(localStorage.getItem(KEY)); txPull(); } }); /* 뒤로 가기로 돌아온 옛 화면이 새 저장을 덮지 않게 */
 }
 }
 
