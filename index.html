@@ -1620,7 +1620,11 @@ $("ptsTgl").onclick = () => { const b = $("ptsBox"); b.hidden = !b.hidden; $("pt
 /* ---------- 2. 기록 입력 ---------- */
 let curEv = "vest";
 function renderChips() {
-  $("evChips").innerHTML = SCORED().map(e => `<button class="chip${e.id === curEv ? " on" : ""}" data-ev="${e.id}">${e.no}. ${esc(e.short || e.name)}${hasResult(e) ? '<span class="ok">완료</span>' : ""}${R(e.id).locked ? '<span class="lk">잠금</span>' : ""}</button>`).join("");
+  /* 버튼을 새로 만들지 않고 내용만 고침: 기록을 적고 바로 다음 종목을 누를 때 누르던 버튼이 사라져 클릭이 무시되던 문제 */
+  const L = SCORED(), box = $("evChips");
+  if ([...box.children].map(b => b.dataset.ev).join() !== L.map(e => e.id).join()) box.innerHTML = L.map(e => `<button data-ev="${e.id}"></button>`).join("");
+  L.forEach((e, i) => { const b = box.children[i], h = `${e.no}. ${esc(e.short || e.name)}${hasResult(e) ? '<span class="ok">완료</span>' : ""}${R(e.id).locked ? '<span class="lk">잠금</span>' : ""}`;
+    b.className = "chip" + (e.id === curEv ? " on" : ""); if (b.dataset.h !== h) { b.dataset.h = h; b.innerHTML = h; } });
   $("evChips").querySelectorAll("[data-ev]").forEach(b => b.onclick = () => { curEv = b.dataset.ev; renderRec(); });
 }
 function renderRec() {
